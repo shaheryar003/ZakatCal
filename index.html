@@ -1,717 +1,1592 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Zakat Calculator — زکوٰۃ</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --gold: #C9A84C; --gold-light: #E8C97A; --gold-dark: #8B6914;
-    --ink: #0D0D0D; --paper: #F5F0E8; --cream: #FAF6EE;
-    --moss: #2C3E2D; --terracotta: #8B4513;
-    --shadow: rgba(13,13,13,0.12); --border: rgba(201,168,76,0.25);
-  }
-  *{margin:0;padding:0;box-sizing:border-box}
-  body{font-family:'Cormorant Garamond',serif;background:var(--cream);color:var(--ink);min-height:100vh;overflow-x:hidden}
-  body::before{content:'';position:fixed;inset:0;background-image:radial-gradient(circle at 20% 20%,rgba(201,168,76,.06) 0%,transparent 50%),radial-gradient(circle at 80% 80%,rgba(44,62,45,.05) 0%,transparent 50%),url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C9A84C' fill-opacity='0.04'%3E%3Cpath d='M30 0L60 30L30 60L0 30z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");pointer-events:none;z-index:0}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zakat Calculator — زکوٰۃ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --gold: #C9A84C;
+      --gold-light: #E8C97A;
+      --gold-dark: #8B6914;
+      --ink: #0D0D0D;
+      --paper: #F5F0E8;
+      --cream: #FAF6EE;
+      --moss: #2C3E2D;
+      --terracotta: #8B4513;
+      --shadow: rgba(13, 13, 13, 0.12);
+      --border: rgba(201, 168, 76, 0.25);
+    }
 
-  header{position:relative;z-index:10;text-align:center;padding:3rem 1rem 1.8rem;border-bottom:1px solid var(--border)}
-  .arabic-title{font-family:'Amiri',serif;font-size:clamp(3rem,8vw,5.5rem);color:var(--gold);line-height:1;text-shadow:0 2px 20px rgba(201,168,76,.3);animation:fadeDown .8s ease both}
-  .english-title{font-size:clamp(1rem,3vw,1.4rem);font-weight:300;letter-spacing:.35em;text-transform:uppercase;color:var(--gold-dark);margin-top:.35rem;animation:fadeDown .8s .1s ease both;opacity:0;animation-fill-mode:forwards}
-  .tagline{font-size:.92rem;font-style:italic;color:rgba(13,13,13,.5);margin-top:.4rem;animation:fadeDown .8s .2s ease both;opacity:0;animation-fill-mode:forwards}
-  .ornament{display:flex;align-items:center;justify-content:center;gap:1rem;margin-top:.9rem;opacity:0;animation:fadeDown .8s .3s ease both;animation-fill-mode:forwards}
-  .ornament-line{height:1px;width:65px;background:linear-gradient(to right,transparent,var(--gold))}
-  .ornament-line:last-child{background:linear-gradient(to left,transparent,var(--gold))}
-  .ornament-diamond{width:7px;height:7px;background:var(--gold);transform:rotate(45deg)}
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box
+    }
 
-  .hadith-banner{position:relative;z-index:10;background:var(--moss);color:var(--gold-light);text-align:center;padding:1.1rem 2rem;font-style:italic;font-size:clamp(.82rem,2vw,.97rem);line-height:1.7;border-bottom:3px solid var(--gold)}
-  .hadith-banner .source{display:block;margin-top:.3rem;font-family:'DM Mono',monospace;font-size:.7rem;font-style:normal;color:rgba(232,201,122,.65);letter-spacing:.04em}
+    body {
+      font-family: 'Cormorant Garamond', serif;
+      background: var(--cream);
+      color: var(--ink);
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%
+    }
 
-  .app{position:relative;z-index:10;max-width:1120px;margin:0 auto;padding:2.5rem 1.5rem 4rem;display:grid;grid-template-columns:1fr 1fr;gap:1.8rem;align-items:start}
-  @media(max-width:760px){.app{grid-template-columns:1fr}}
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: radial-gradient(circle at 20% 20%, rgba(201, 168, 76, .06) 0%, transparent 50%), radial-gradient(circle at 80% 80%, rgba(44, 62, 45, .05) 0%, transparent 50%), url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C9A84C' fill-opacity='0.04'%3E%3Cpath d='M30 0L60 30L30 60L0 30z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0
+    }
 
-  .panel{background:#fff;border:1px solid var(--border);border-radius:2px;box-shadow:0 4px 30px var(--shadow),0 0 0 1px rgba(255,255,255,.8) inset;overflow:hidden;animation:riseUp .6s ease both}
-  .panel:nth-child(2){animation-delay:.08s}.panel:nth-child(3){animation-delay:.16s}.panel:nth-child(4){animation-delay:.24s}.panel:nth-child(5){animation-delay:.32s}
+    /* ── HEADER ── */
+    header {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      padding: 2rem 1rem 1.4rem;
+      border-bottom: 1px solid var(--border)
+    }
 
-  .panel-header{background:linear-gradient(135deg,var(--moss) 0%,#1a2b1b 100%);padding:.9rem 1.3rem;display:flex;align-items:center;gap:.75rem}
-  .panel-icon{font-size:1.2rem;opacity:.9}
-  .panel-title{font-size:1.08rem;font-weight:600;color:var(--gold-light);letter-spacing:.04em}
-  .panel-subtitle{font-size:.73rem;color:rgba(232,201,122,.6);font-style:italic;margin-top:.1rem;font-weight:300}
-  .panel-body{padding:1.3rem}
+    .arabic-title {
+      font-family: 'Amiri', serif;
+      font-size: clamp(2.6rem, 10vw, 5.5rem);
+      color: var(--gold);
+      line-height: 1;
+      text-shadow: 0 2px 20px rgba(201, 168, 76, .3);
+      animation: fadeDown .8s ease both
+    }
 
-  .field{margin-bottom:.95rem}.field:last-child{margin-bottom:0}
-  label{display:block;font-size:.77rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--moss);margin-bottom:.28rem}
-  label .hint{font-weight:300;font-style:italic;text-transform:none;letter-spacing:0;color:rgba(13,13,13,.42);font-size:.73rem}
-  .input-wrap{position:relative;display:flex;align-items:center}
-  .input-prefix{position:absolute;left:.75rem;font-family:'DM Mono',monospace;font-size:.78rem;color:var(--gold-dark);pointer-events:none;z-index:1;white-space:nowrap}
+    .english-title {
+      font-size: clamp(.78rem, 3.5vw, 1.3rem);
+      font-weight: 300;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin-top: .3rem;
+      animation: fadeDown .8s .1s ease both;
+      opacity: 0;
+      animation-fill-mode: forwards
+    }
 
-  input[type="number"]{width:100%;padding:.58rem .75rem .58rem 3.1rem;border:1px solid rgba(201,168,76,.3);border-radius:1px;font-family:'DM Mono',monospace;font-size:.9rem;color:var(--ink);background:var(--cream);transition:border-color .2s,box-shadow .2s,background .2s;-moz-appearance:textfield;appearance:textfield}
-  input[type="number"]::-webkit-inner-spin-button,input[type="number"]::-webkit-outer-spin-button{-webkit-appearance:none}
-  input[type="number"]:focus{outline:none;border-color:var(--gold);background:#fff;box-shadow:0 0 0 3px rgba(201,168,76,.12)}
+    .tagline {
+      font-size: clamp(.75rem, 3vw, .88rem);
+      font-style: italic;
+      color: rgba(13, 13, 13, .5);
+      margin-top: .35rem;
+      padding: 0 .5rem;
+      animation: fadeDown .8s .2s ease both;
+      opacity: 0;
+      animation-fill-mode: forwards
+    }
 
-  .unit-tabs{display:inline-flex;border:1px solid var(--border);border-radius:2px;overflow:hidden;margin-bottom:.6rem}
-  .unit-tab{padding:.28rem .8rem;font-family:'DM Mono',monospace;font-size:.7rem;cursor:pointer;background:var(--cream);color:rgba(13,13,13,.5);border:none;transition:background .2s,color .2s;letter-spacing:.05em}
-  .unit-tab.active{background:var(--moss);color:var(--gold-light);font-weight:700}
+    .ornament {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .8rem;
+      margin-top: .8rem;
+      opacity: 0;
+      animation: fadeDown .8s .3s ease both;
+      animation-fill-mode: forwards
+    }
 
-  .conv-note{font-size:.7rem;color:var(--gold-dark);font-style:italic;margin-top:.22rem;font-family:'DM Mono',monospace;opacity:.8}
+    .ornament-line {
+      height: 1px;
+      width: 50px;
+      background: linear-gradient(to right, transparent, var(--gold))
+    }
 
-  .price-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
-  .price-card{background:linear-gradient(135deg,#fffdf5,#fff8e7);border:1px solid rgba(201,168,76,.4);padding:.85rem}
-  .price-card-label{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--gold-dark);margin-bottom:.45rem}
+    .ornament-line:last-child {
+      background: linear-gradient(to left, transparent, var(--gold))
+    }
 
-  .nisab-mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:.4rem;margin-top:.55rem}
-  .nc{border:1px solid var(--border);padding:.6rem;background:var(--paper);text-align:center}
-  .nc-title{font-size:.67rem;text-transform:uppercase;letter-spacing:.07em;color:var(--moss);font-weight:700}
-  .nc-value{font-family:'DM Mono',monospace;font-size:.92rem;color:var(--gold-dark);font-weight:700;margin-top:.2rem}
-  .nc-sub{font-size:.65rem;color:rgba(13,13,13,.45);font-style:italic;margin-top:.08rem}
+    .ornament-diamond {
+      width: 6px;
+      height: 6px;
+      background: var(--gold);
+      transform: rotate(45deg)
+    }
 
-  .divider{height:1px;background:linear-gradient(to right,transparent,var(--border),transparent);margin:.9rem 0}
-  .tip{display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--gold);color:#fff;font-size:.58rem;text-align:center;line-height:13px;cursor:help;font-family:'DM Mono',monospace;vertical-align:middle;margin-left:.22rem;font-weight:700;font-style:normal}
+    /* ── BANNER ── */
+    .hadith-banner {
+      position: relative;
+      z-index: 10;
+      background: var(--moss);
+      color: var(--gold-light);
+      text-align: center;
+      padding: 1rem 1.2rem;
+      font-style: italic;
+      font-size: clamp(.78rem, 3vw, .93rem);
+      line-height: 1.65;
+      border-bottom: 3px solid var(--gold)
+    }
 
-  .calc-btn-wrap{grid-column:1/-1;text-align:center;padding:.2rem 0 .6rem}
-  .calc-btn{display:inline-flex;align-items:center;gap:.72rem;background:linear-gradient(135deg,var(--moss) 0%,#1a2b1b 100%);color:var(--gold-light);border:1px solid var(--gold);padding:.9rem 2.6rem;font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:600;letter-spacing:.12em;cursor:pointer;transition:all .3s;position:relative;overflow:hidden}
-  .calc-btn::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(201,168,76,.15),transparent);opacity:0;transition:opacity .3s}
-  .calc-btn:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(44,62,45,.4)}.calc-btn:hover::before{opacity:1}
-  .calc-btn .arabic{font-family:'Amiri',serif;font-size:1.25rem;color:var(--gold)}
+    .hadith-banner .source {
+      display: block;
+      margin-top: .3rem;
+      font-family: 'DM Mono', monospace;
+      font-size: .65rem;
+      font-style: normal;
+      color: rgba(232, 201, 122, .65);
+      letter-spacing: .03em
+    }
 
-  .results-panel{grid-column:1/-1;display:none}.results-panel.visible{display:block}
+    /* ── LAYOUT ── */
+    .app {
+      position: relative;
+      z-index: 10;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1.5rem 1rem 3rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+      align-items: start
+    }
 
-  .nisab-status{display:flex;align-items:flex-start;gap:.85rem;padding:.85rem 1.3rem;border-left:4px solid transparent;font-size:.92rem}
-  .nisab-status.eligible{border-color:#2d7a47;background:rgba(45,122,71,.06);color:#1a5c33}
-  .nisab-status.not-eligible{border-color:var(--terracotta);background:rgba(139,69,19,.06);color:var(--terracotta)}
-  .status-icon{font-size:1.3rem;flex-shrink:0}
+    @media(max-width:680px) {
+      .app {
+        grid-template-columns: 1fr;
+        padding: 1rem .75rem 2.5rem;
+        gap: 1rem
+      }
+    }
 
-  .breakdown-table{width:100%;border-collapse:collapse;font-size:.9rem}
-  .breakdown-table th{background:var(--paper);padding:.62rem .88rem;text-align:left;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--moss);border-bottom:2px solid var(--border)}
-  .breakdown-table td{padding:.72rem .88rem;border-bottom:1px solid rgba(201,168,76,.1);vertical-align:top}
-  .breakdown-table tr:hover td{background:rgba(201,168,76,.03)}
-  .item-name{font-weight:600;color:var(--moss);font-size:.94rem}
-  .item-arabic{font-family:'Amiri',serif;font-size:.86rem;color:var(--gold-dark);opacity:.7}
-  .item-value{font-family:'DM Mono',monospace;font-size:.86rem;color:var(--ink)}
-  .item-zakat{font-family:'DM Mono',monospace;font-size:.9rem;color:var(--gold-dark);font-weight:700}
-  .item-explanation{font-size:.78rem;color:rgba(13,13,13,.55);font-style:italic;margin-top:.15rem;line-height:1.5}
-  .item-ref{font-size:.68rem;font-family:'DM Mono',monospace;color:var(--gold-dark);margin-top:.1rem;opacity:.65}
-  .rate-note{font-size:.67rem;color:rgba(13,13,13,.36);font-family:'DM Mono',monospace}
+    /* ── PANELS ── */
+    .panel {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      box-shadow: 0 4px 30px var(--shadow), 0 0 0 1px rgba(255, 255, 255, .8) inset;
+      overflow: hidden;
+      animation: riseUp .6s ease both
+    }
 
-  .net-row td{background:var(--paper)!important;border-bottom:2px solid var(--gold)!important}
-  .total-row td{background:linear-gradient(135deg,var(--moss) 0%,#1a2b1b 100%)!important;color:var(--gold-light)!important;font-weight:700;border-bottom:none;padding:.95rem .88rem}
-  .total-row .item-name{color:var(--gold-light);font-size:.98rem;letter-spacing:.06em}
-  .total-row .item-zakat{color:var(--gold);font-size:1.3rem}
+    .panel:nth-child(2) {
+      animation-delay: .08s
+    }
 
-  .note-box{background:rgba(139,69,19,.05);border:1px solid rgba(139,69,19,.18);padding:.6rem .85rem;margin-top:.65rem;font-size:.77rem;font-style:italic;color:var(--terracotta);line-height:1.5}
+    .panel:nth-child(3) {
+      animation-delay: .16s
+    }
 
-  .ref-section-title{display:flex;align-items:center;gap:.75rem;margin:1.1rem 0 .7rem;padding-bottom:.45rem;border-bottom:1px solid var(--border)}
-  .ref-section-title h3{font-size:.97rem;font-weight:600;color:var(--moss)}
-  .ref-section-title .line{flex:1;height:1px;background:var(--border)}
-  .ref-card{background:linear-gradient(135deg,#fdfbf5,#f8f4e8);border:1px solid var(--border);border-left:4px solid var(--gold);padding:.95rem 1.15rem;margin-bottom:.65rem;border-radius:0 2px 2px 0;transition:box-shadow .2s}
-  .ref-card:hover{box-shadow:0 4px 20px var(--shadow)}
-  .ref-hadith{font-style:italic;font-size:.94rem;line-height:1.7;color:var(--ink)}
-  .ref-source{margin-top:.35rem;font-family:'DM Mono',monospace;font-size:.7rem;color:var(--gold-dark);letter-spacing:.04em}
+    .panel:nth-child(4) {
+      animation-delay: .24s
+    }
 
-  footer{position:relative;z-index:10;text-align:center;padding:1.3rem 1rem;border-top:1px solid var(--border);font-size:.78rem;color:rgba(13,13,13,.4);font-style:italic}
-  .footer-arabic{font-family:'Amiri',serif;font-size:1.02rem;color:var(--gold);display:block;margin-bottom:.22rem}
+    .panel:nth-child(5) {
+      animation-delay: .32s
+    }
 
-  @keyframes fadeDown{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
-  @keyframes riseUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
-  .results-panel.visible .breakdown-table tbody tr{animation:riseUp .35s ease both}
-  .results-panel.visible .breakdown-table tbody tr:nth-child(1){animation-delay:.04s}
-  .results-panel.visible .breakdown-table tbody tr:nth-child(2){animation-delay:.08s}
-  .results-panel.visible .breakdown-table tbody tr:nth-child(3){animation-delay:.12s}
-  .results-panel.visible .breakdown-table tbody tr:nth-child(4){animation-delay:.16s}
-  .results-panel.visible .breakdown-table tbody tr:nth-child(5){animation-delay:.20s}
-  .results-panel.visible .breakdown-table tbody tr:nth-child(6){animation-delay:.24s}
-  .results-panel.visible .breakdown-table tbody tr:nth-child(7){animation-delay:.28s}
-  .results-panel.visible .breakdown-table tbody tr:nth-child(8){animation-delay:.32s}
-  .results-panel.visible .breakdown-table tbody tr:nth-child(9){animation-delay:.36s}
-  .results-panel.visible .breakdown-table tbody tr:nth-child(10){animation-delay:.40s}
-  .results-panel.visible .breakdown-table tbody tr:nth-child(11){animation-delay:.44s}
-  .results-panel.visible .breakdown-table tbody tr:nth-child(12){animation-delay:.48s}
-</style>
+    .panel-header {
+      background: linear-gradient(135deg, var(--moss) 0%, #1a2b1b 100%);
+      padding: .8rem 1.1rem;
+      display: flex;
+      align-items: center;
+      gap: .65rem
+    }
+
+    .panel-icon {
+      font-size: 1.15rem;
+      opacity: .9;
+      flex-shrink: 0
+    }
+
+    .panel-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--gold-light);
+      letter-spacing: .03em;
+      line-height: 1.3
+    }
+
+    .panel-subtitle {
+      font-size: .7rem;
+      color: rgba(232, 201, 122, .6);
+      font-style: italic;
+      margin-top: .08rem;
+      font-weight: 300
+    }
+
+    .panel-body {
+      padding: 1.1rem
+    }
+
+    /* ── FIELDS & INPUTS ── */
+    .field {
+      margin-bottom: .9rem
+    }
+
+    .field:last-child {
+      margin-bottom: 0
+    }
+
+    label {
+      display: block;
+      font-size: .74rem;
+      font-weight: 700;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+      color: var(--moss);
+      margin-bottom: .28rem
+    }
+
+    label .hint {
+      font-weight: 300;
+      font-style: italic;
+      text-transform: none;
+      letter-spacing: 0;
+      color: rgba(13, 13, 13, .42);
+      font-size: .7rem
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center
+    }
+
+    .input-prefix {
+      position: absolute;
+      left: .75rem;
+      font-family: 'DM Mono', monospace;
+      font-size: .78rem;
+      color: var(--gold-dark);
+      pointer-events: none;
+      z-index: 1;
+      white-space: nowrap
+    }
+
+    input[type="number"] {
+      width: 100%;
+      padding: .65rem .75rem .65rem 3.1rem;
+      border: 1px solid rgba(201, 168, 76, .3);
+      border-radius: 2px;
+      font-family: 'DM Mono', monospace;
+      font-size: 1rem;
+      color: var(--ink);
+      background: var(--cream);
+      transition: border-color .2s, box-shadow .2s, background .2s;
+      -moz-appearance: textfield;
+      appearance: textfield;
+      /* bigger tap target on mobile */
+      min-height: 44px;
+    }
+
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none
+    }
+
+    input[type="number"]:focus {
+      outline: none;
+      border-color: var(--gold);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(201, 168, 76, .12)
+    }
+
+    /* ── UNIT TABS ── */
+    .unit-tabs {
+      display: flex;
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      overflow: hidden;
+      margin-bottom: .55rem
+    }
+
+    .unit-tab {
+      flex: 1;
+      padding: .38rem .5rem;
+      font-family: 'DM Mono', monospace;
+      font-size: .68rem;
+      cursor: pointer;
+      background: var(--cream);
+      color: rgba(13, 13, 13, .5);
+      border: none;
+      border-right: 1px solid var(--border);
+      transition: background .2s, color .2s;
+      letter-spacing: .04em;
+      text-align: center;
+      min-height: 36px
+    }
+
+    .unit-tab:last-child {
+      border-right: none
+    }
+
+    .unit-tab.active {
+      background: var(--moss);
+      color: var(--gold-light);
+      font-weight: 700
+    }
+
+    .conv-note {
+      font-size: .68rem;
+      color: var(--gold-dark);
+      font-style: italic;
+      margin-top: .2rem;
+      font-family: 'DM Mono', monospace;
+      opacity: .8;
+      line-height: 1.4;
+      word-break: break-word
+    }
+
+    /* ── PRICE GRID ── */
+    .price-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: .9rem
+    }
+
+    @media(max-width:500px) {
+      .price-grid {
+        grid-template-columns: 1fr
+      }
+    }
+
+    .price-card {
+      background: linear-gradient(135deg, #fffdf5, #fff8e7);
+      border: 1px solid rgba(201, 168, 76, .4);
+      padding: .8rem;
+      border-radius: 2px
+    }
+
+    .price-card-label {
+      font-size: .67rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .09em;
+      color: var(--gold-dark);
+      margin-bottom: .4rem
+    }
+
+    /* ── NISAB MINI CARDS ── */
+    .nisab-mini-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: .35rem;
+      margin-top: .5rem
+    }
+
+    .nc {
+      border: 1px solid var(--border);
+      padding: .5rem .4rem;
+      background: var(--paper);
+      text-align: center;
+      border-radius: 1px
+    }
+
+    .nc-title {
+      font-size: .63rem;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: var(--moss);
+      font-weight: 700
+    }
+
+    .nc-value {
+      font-family: 'DM Mono', monospace;
+      font-size: .82rem;
+      color: var(--gold-dark);
+      font-weight: 700;
+      margin-top: .18rem;
+      word-break: break-all
+    }
+
+    .nc-sub {
+      font-size: .6rem;
+      color: rgba(13, 13, 13, .45);
+      font-style: italic;
+      margin-top: .06rem
+    }
+
+    .divider {
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--border), transparent);
+      margin: .85rem 0
+    }
+
+    .tip {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: #fff;
+      font-size: .6rem;
+      text-align: center;
+      line-height: 14px;
+      cursor: help;
+      font-family: 'DM Mono', monospace;
+      vertical-align: middle;
+      margin-left: .22rem;
+      font-weight: 700;
+      font-style: normal
+    }
+
+    /* ── BUTTON ── */
+    .calc-btn-wrap {
+      grid-column: 1/-1;
+      text-align: center;
+      padding: .2rem 0 .5rem
+    }
+
+    .calc-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .65rem;
+      width: 100%;
+      max-width: 420px;
+      background: linear-gradient(135deg, var(--moss) 0%, #1a2b1b 100%);
+      color: var(--gold-light);
+      border: 1px solid var(--gold);
+      padding: 1rem 2rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      letter-spacing: .1em;
+      cursor: pointer;
+      transition: all .3s;
+      position: relative;
+      overflow: hidden;
+      min-height: 52px;
+      border-radius: 2px
+    }
+
+    .calc-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(201, 168, 76, .15), transparent);
+      opacity: 0;
+      transition: opacity .3s
+    }
+
+    .calc-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(44, 62, 45, .4)
+    }
+
+    .calc-btn:hover::before {
+      opacity: 1
+    }
+
+    .calc-btn:active {
+      transform: translateY(1px)
+    }
+
+    .calc-btn .arabic {
+      font-family: 'Amiri', serif;
+      font-size: 1.2rem;
+      color: var(--gold)
+    }
+
+    /* ── RESULTS PANEL ── */
+    .results-panel {
+      grid-column: 1/-1;
+      display: none
+    }
+
+    .results-panel.visible {
+      display: block
+    }
+
+    .nisab-status {
+      display: flex;
+      align-items: flex-start;
+      gap: .75rem;
+      padding: .85rem 1.1rem;
+      border-left: 4px solid transparent;
+      font-size: .88rem;
+      line-height: 1.5
+    }
+
+    .nisab-status.eligible {
+      border-color: #2d7a47;
+      background: rgba(45, 122, 71, .06);
+      color: #1a5c33
+    }
+
+    .nisab-status.not-eligible {
+      border-color: var(--terracotta);
+      background: rgba(139, 69, 19, .06);
+      color: var(--terracotta)
+    }
+
+    .status-icon {
+      font-size: 1.25rem;
+      flex-shrink: 0;
+      margin-top: .05rem
+    }
+
+    /* ── BREAKDOWN TABLE — desktop ── */
+    .breakdown-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .88rem
+    }
+
+    .breakdown-table th {
+      background: var(--paper);
+      padding: .58rem .8rem;
+      text-align: left;
+      font-size: .67rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: var(--moss);
+      border-bottom: 2px solid var(--border)
+    }
+
+    .breakdown-table td {
+      padding: .68rem .8rem;
+      border-bottom: 1px solid rgba(201, 168, 76, .1);
+      vertical-align: top
+    }
+
+    .breakdown-table tr:hover td {
+      background: rgba(201, 168, 76, .03)
+    }
+
+    .item-name {
+      font-weight: 600;
+      color: var(--moss);
+      font-size: .92rem
+    }
+
+    .item-arabic {
+      font-family: 'Amiri', serif;
+      font-size: .84rem;
+      color: var(--gold-dark);
+      opacity: .7
+    }
+
+    .item-value {
+      font-family: 'DM Mono', monospace;
+      font-size: .84rem;
+      color: var(--ink)
+    }
+
+    .item-zakat {
+      font-family: 'DM Mono', monospace;
+      font-size: .88rem;
+      color: var(--gold-dark);
+      font-weight: 700
+    }
+
+    .item-explanation {
+      font-size: .76rem;
+      color: rgba(13, 13, 13, .55);
+      font-style: italic;
+      margin-top: .14rem;
+      line-height: 1.5
+    }
+
+    .item-ref {
+      font-size: .66rem;
+      font-family: 'DM Mono', monospace;
+      color: var(--gold-dark);
+      margin-top: .1rem;
+      opacity: .65
+    }
+
+    .rate-note {
+      font-size: .65rem;
+      color: rgba(13, 13, 13, .36);
+      font-family: 'DM Mono', monospace
+    }
+
+    .net-row td {
+      background: var(--paper) !important;
+      border-bottom: 2px solid var(--gold) !important
+    }
+
+    .total-row td {
+      background: linear-gradient(135deg, var(--moss) 0%, #1a2b1b 100%) !important;
+      color: var(--gold-light) !important;
+      font-weight: 700;
+      border-bottom: none;
+      padding: .9rem .8rem
+    }
+
+    .total-row .item-name {
+      color: var(--gold-light);
+      font-size: .95rem;
+      letter-spacing: .05em
+    }
+
+    .total-row .item-zakat {
+      color: var(--gold);
+      font-size: 1.2rem
+    }
+
+    /* ── BREAKDOWN TABLE — mobile card layout ── */
+    @media(max-width:640px) {
+      .breakdown-table thead {
+        display: none
+      }
+
+      .breakdown-table tbody tr {
+        display: block;
+        margin-bottom: .8rem;
+        border: 1px solid var(--border);
+        border-radius: 2px;
+        overflow: hidden;
+        box-shadow: 0 2px 8px var(--shadow)
+      }
+
+      .breakdown-table tbody tr td {
+        display: block;
+        padding: .6rem .85rem;
+        border-bottom: 1px solid rgba(201, 168, 76, .08)
+      }
+
+      .breakdown-table tbody tr td:last-child {
+        border-bottom: none
+      }
+
+      /* label badges for mobile */
+      .breakdown-table td[data-label]::before {
+        content: attr(data-label);
+        display: block;
+        font-size: .6rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: .07em;
+        color: var(--gold-dark);
+        margin-bottom: .2rem;
+        opacity: .75
+      }
+
+      .net-row {
+        display: block !important
+      }
+
+      .net-row td {
+        display: block !important;
+        border-bottom: 1px solid rgba(201, 168, 76, .15) !important
+      }
+
+      .net-row td[colspan] {
+        display: block !important
+      }
+
+      .total-row {
+        display: block !important
+      }
+
+      .total-row td {
+        display: block !important;
+        border-bottom: 1px solid rgba(232, 201, 122, .15) !important
+      }
+
+      .total-row td[colspan] {
+        display: block !important
+      }
+
+      .total-row .item-zakat {
+        font-size: 1.4rem
+      }
+    }
+
+    .note-box {
+      background: rgba(139, 69, 19, .05);
+      border: 1px solid rgba(139, 69, 19, .18);
+      padding: .6rem .85rem;
+      margin-top: .65rem;
+      font-size: .76rem;
+      font-style: italic;
+      color: var(--terracotta);
+      line-height: 1.5;
+      border-radius: 1px
+    }
+
+    /* ── REFERENCES ── */
+    .ref-section-title {
+      display: flex;
+      align-items: center;
+      gap: .7rem;
+      margin: 1rem 0 .65rem;
+      padding-bottom: .4rem;
+      border-bottom: 1px solid var(--border)
+    }
+
+    .ref-section-title h3 {
+      font-size: .93rem;
+      font-weight: 600;
+      color: var(--moss);
+      white-space: nowrap
+    }
+
+    .ref-section-title .line {
+      flex: 1;
+      height: 1px;
+      background: var(--border)
+    }
+
+    .ref-card {
+      background: linear-gradient(135deg, #fdfbf5, #f8f4e8);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--gold);
+      padding: .85rem 1rem;
+      margin-bottom: .6rem;
+      border-radius: 0 2px 2px 0;
+      transition: box-shadow .2s
+    }
+
+    .ref-card:hover {
+      box-shadow: 0 4px 20px var(--shadow)
+    }
+
+    .ref-hadith {
+      font-style: italic;
+      font-size: .9rem;
+      line-height: 1.7;
+      color: var(--ink)
+    }
+
+    .ref-source {
+      margin-top: .3rem;
+      font-family: 'DM Mono', monospace;
+      font-size: .67rem;
+      color: var(--gold-dark);
+      letter-spacing: .03em;
+      word-break: break-word
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      padding: 1.2rem 1rem;
+      border-top: 1px solid var(--border);
+      font-size: .75rem;
+      color: rgba(13, 13, 13, .4);
+      font-style: italic;
+      line-height: 1.6
+    }
+
+    .footer-arabic {
+      font-family: 'Amiri', serif;
+      font-size: .98rem;
+      color: var(--gold);
+      display: block;
+      margin-bottom: .2rem
+    }
+
+    @keyframes fadeDown {
+      from {
+        opacity: 0;
+        transform: translateY(-10px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    @keyframes riseUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    .results-panel.visible .breakdown-table tbody tr {
+      animation: riseUp .35s ease both
+    }
+
+    .results-panel.visible .breakdown-table tbody tr:nth-child(1) {
+      animation-delay: .04s
+    }
+
+    .results-panel.visible .breakdown-table tbody tr:nth-child(2) {
+      animation-delay: .08s
+    }
+
+    .results-panel.visible .breakdown-table tbody tr:nth-child(3) {
+      animation-delay: .12s
+    }
+
+    .results-panel.visible .breakdown-table tbody tr:nth-child(4) {
+      animation-delay: .16s
+    }
+
+    .results-panel.visible .breakdown-table tbody tr:nth-child(5) {
+      animation-delay: .20s
+    }
+
+    .results-panel.visible .breakdown-table tbody tr:nth-child(6) {
+      animation-delay: .24s
+    }
+
+    .results-panel.visible .breakdown-table tbody tr:nth-child(7) {
+      animation-delay: .28s
+    }
+
+    .results-panel.visible .breakdown-table tbody tr:nth-child(8) {
+      animation-delay: .32s
+    }
+
+    .results-panel.visible .breakdown-table tbody tr:nth-child(9) {
+      animation-delay: .36s
+    }
+
+    .results-panel.visible .breakdown-table tbody tr:nth-child(10) {
+      animation-delay: .40s
+    }
+
+    .results-panel.visible .breakdown-table tbody tr:nth-child(11) {
+      animation-delay: .44s
+    }
+
+    .results-panel.visible .breakdown-table tbody tr:nth-child(12) {
+      animation-delay: .48s
+    }
+  </style>
 </head>
+
 <body>
 
-<header>
-  <div class="arabic-title">زکوٰۃ</div>
-  <div class="english-title">Zakat Calculator — Pakistan · PKR</div>
-  <p class="tagline">Purify your wealth · 2.5% of Nisab · Tola / Gram / PKR supported</p>
-  <div class="ornament">
-    <div class="ornament-line"></div>
-    <div class="ornament-diamond"></div>
-    <div class="ornament-diamond" style="opacity:.5;transform:rotate(45deg) scale(.6)"></div>
-    <div class="ornament-diamond"></div>
-    <div class="ornament-line"></div>
+  <header>
+    <div class="arabic-title">زکوٰۃ</div>
+    <div class="english-title">Zakat Calculator — Pakistan · PKR</div>
+    <p class="tagline">Purify your wealth · 2.5% of Nisab · Tola / Gram / PKR supported</p>
+    <div class="ornament">
+      <div class="ornament-line"></div>
+      <div class="ornament-diamond"></div>
+      <div class="ornament-diamond" style="opacity:.5;transform:rotate(45deg) scale(.6)"></div>
+      <div class="ornament-diamond"></div>
+      <div class="ornament-line"></div>
+    </div>
+  </header>
+
+  <div class="hadith-banner">
+    "And establish prayer and give Zakat, and whatever good you put forward for yourselves — you will find it with
+    Allah."
+    <span class="source">— Quran 2:110 · وَأَقِيمُوا الصَّلَاةَ وَآتُوا الزَّكَاةَ وَمَا تُقَدِّمُوا لِأَنفُسِكُم مِّنْ
+      خَيْرٍ تَجِدُوهُ عِندَ اللَّهِ</span>
   </div>
-</header>
 
-<div class="hadith-banner">
-  "And establish prayer and give Zakat, and whatever good you put forward for yourselves — you will find it with Allah."
-  <span class="source">— Quran 2:110 · وَأَقِيمُوا الصَّلَاةَ وَآتُوا الزَّكَاةَ وَمَا تُقَدِّمُوا لِأَنفُسِكُم مِّنْ خَيْرٍ تَجِدُوهُ عِندَ اللَّهِ</span>
-</div>
+  <div class="app">
 
-<div class="app">
+    <!-- ══ PRICES ══ -->
+    <div class="panel" style="grid-column:1/-1">
+      <div class="panel-header">
+        <span class="panel-icon">⚖️</span>
+        <div>
+          <div class="panel-title">Gold & Silver Market Prices</div>
+          <div class="panel-subtitle">قیمتیں مقرر کریں — Enter per Tola or per Gram</div>
+        </div>
+      </div>
+      <div class="panel-body">
+        <div class="price-grid">
 
-  <!-- ══ PRICES ══ -->
-  <div class="panel" style="grid-column:1/-1">
-    <div class="panel-header">
-      <span class="panel-icon">⚖️</span>
-      <div>
-        <div class="panel-title">Gold & Silver Market Prices</div>
-        <div class="panel-subtitle">قیمتیں مقرر کریں — Enter per Tola or per Gram</div>
+          <div class="price-card">
+            <div class="price-card-label">🥇 Gold Price <span class="tip"
+                title="1 Tola = 11.664g. Gold Nisab = 7.5 Tola (87.48g).">?</span></div>
+            <div class="unit-tabs" id="gpUnitTabs">
+              <button class="unit-tab active" onclick="setGPUnit('tola')">Per Tola</button>
+              <button class="unit-tab" onclick="setGPUnit('gram')">Per Gram</button>
+            </div>
+            <div class="field">
+              <div class="input-wrap">
+                <span class="input-prefix">PKR</span>
+                <input type="number" id="goldPriceInput" value="270000" min="0" step="100" oninput="syncGP()">
+              </div>
+              <div class="conv-note" id="gpNote">1 Tola = 11.664g · Per gram ≈ PKR 23,148</div>
+            </div>
+            <div
+              style="font-size:.67rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--moss);margin-bottom:.3rem">
+              Nisab (Gold)</div>
+            <div class="nisab-mini-grid">
+              <div class="nc">
+                <div class="nc-title">7.5 Tola</div>
+                <div class="nc-value" id="gn1">—</div>
+                <div class="nc-sub">87.48g standard</div>
+              </div>
+              <div class="nc">
+                <div class="nc-title">85g Intl.</div>
+                <div class="nc-value" id="gn2">—</div>
+                <div class="nc-sub">≈7.29 Tola</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="price-card">
+            <div class="price-card-label">🥈 Silver Price <span class="tip"
+                title="1 Tola = 11.664g. Silver Nisab = 52.5 Tola (612.36g) in Pakistan. This lower threshold is used.">?</span>
+            </div>
+            <div class="unit-tabs" id="spUnitTabs">
+              <button class="unit-tab active" onclick="setSPUnit('tola')">Per Tola</button>
+              <button class="unit-tab" onclick="setSPUnit('gram')">Per Gram</button>
+            </div>
+            <div class="field">
+              <div class="input-wrap">
+                <span class="input-prefix">PKR</span>
+                <input type="number" id="silverPriceInput" value="3200" min="0" step="10" oninput="syncSP()">
+              </div>
+              <div class="conv-note" id="spNote">1 Tola = 11.664g · Per gram ≈ PKR 274</div>
+            </div>
+            <div
+              style="font-size:.67rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--moss);margin-bottom:.3rem">
+              Nisab (Silver) ← used as threshold</div>
+            <div class="nisab-mini-grid">
+              <div class="nc" style="border-color:rgba(201,168,76,.55)">
+                <div class="nc-title">52.5 Tola 🇵🇰</div>
+                <div class="nc-value" id="sn1" style="color:var(--gold-dark)">—</div>
+                <div class="nc-sub">612.36g · Pakistan</div>
+              </div>
+              <div class="nc">
+                <div class="nc-title">595g Intl.</div>
+                <div class="nc-value" id="sn2">—</div>
+                <div class="nc-sub">≈51.0 Tola</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
       </div>
     </div>
-    <div class="panel-body">
-      <div class="price-grid">
 
-        <div class="price-card">
-          <div class="price-card-label">🥇 Gold Price <span class="tip" title="1 Tola = 11.664g. Gold Nisab = 7.5 Tola (87.48g).">?</span></div>
-          <div class="unit-tabs" id="gpUnitTabs">
-            <button class="unit-tab active" onclick="setGPUnit('tola')">Per Tola</button>
-            <button class="unit-tab" onclick="setGPUnit('gram')">Per Gram</button>
+    <!-- ══ CASH & SAVINGS ══ -->
+    <div class="panel">
+      <div class="panel-header">
+        <span class="panel-icon">💵</span>
+        <div>
+          <div class="panel-title">Cash & Savings</div>
+          <div class="panel-subtitle">نقدی، بینک بچت اور ڈپازٹ</div>
+        </div>
+      </div>
+      <div class="panel-body">
+        <div class="field"><label>Cash in Hand <span class="hint">(notes at home)</span></label>
+          <div class="input-wrap"><span class="input-prefix">PKR</span><input type="number" id="cash" value="0" min="0"
+              step="1000"></div>
+        </div>
+        <div class="field"><label>Bank Savings <span class="hint">(all accounts)</span></label>
+          <div class="input-wrap"><span class="input-prefix">PKR</span><input type="number" id="bank" value="0" min="0"
+              step="1000"></div>
+        </div>
+        <div class="field"><label>Fixed / Term Deposits</label>
+          <div class="input-wrap"><span class="input-prefix">PKR</span><input type="number" id="fd" value="0" min="0"
+              step="1000"></div>
+        </div>
+        <div class="field"><label>Foreign Currency <span class="hint">(PKR equivalent)</span></label>
+          <div class="input-wrap"><span class="input-prefix">PKR</span><input type="number" id="forex" value="0" min="0"
+              step="1000"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ GOLD & SILVER ══ -->
+    <div class="panel">
+      <div class="panel-header">
+        <span class="panel-icon">💍</span>
+        <div>
+          <div class="panel-title">Gold & Silver Holdings</div>
+          <div class="panel-subtitle">سونے اور چاندی کی مقدار درج کریں</div>
+        </div>
+      </div>
+      <div class="panel-body">
+
+        <div
+          style="font-size:.76rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--moss);margin-bottom:.38rem">
+          🥇 Gold — enter in your preferred unit</div>
+        <div class="unit-tabs" id="ghUnitTabs">
+          <button class="unit-tab active" onclick="setGHUnit('tola')">Tola</button>
+          <button class="unit-tab" onclick="setGHUnit('gram')">Gram</button>
+          <button class="unit-tab" onclick="setGHUnit('pkr')">PKR Value</button>
+        </div>
+        <div class="field">
+          <label id="ghLabel">Gold Weight <span class="hint">(Tola)</span></label>
+          <div class="input-wrap"><span class="input-prefix" id="ghPfx">Tola</span><input type="number" id="goldHolding"
+              value="0" min="0" step="0.1" oninput="syncGH()"></div>
+          <div class="conv-note" id="ghNote"></div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div
+          style="font-size:.76rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--moss);margin-bottom:.38rem">
+          🥈 Silver — enter in your preferred unit</div>
+        <div class="unit-tabs" id="shUnitTabs">
+          <button class="unit-tab active" onclick="setSHUnit('tola')">Tola</button>
+          <button class="unit-tab" onclick="setSHUnit('gram')">Gram</button>
+          <button class="unit-tab" onclick="setSHUnit('pkr')">PKR Value</button>
+        </div>
+        <div class="field">
+          <label id="shLabel">Silver Weight <span class="hint">(Tola)</span></label>
+          <div class="input-wrap"><span class="input-prefix" id="shPfx">Tola</span><input type="number"
+              id="silverHolding" value="0" min="0" step="0.1" oninput="syncSH()"></div>
+          <div class="conv-note" id="shNote"></div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ══ INVESTMENTS ══ -->
+    <div class="panel">
+      <div class="panel-header">
+        <span class="panel-icon">📈</span>
+        <div>
+          <div class="panel-title">Investments & Receivables</div>
+          <div class="panel-subtitle">سرمایہ کاری، شیئرز اور واجب الوصول رقم</div>
+        </div>
+      </div>
+      <div class="panel-body">
+        <div class="field"><label>Stocks / Shares <span class="hint">(current market value)</span></label>
+          <div class="input-wrap"><span class="input-prefix">PKR</span><input type="number" id="stocks" value="0"
+              min="0" step="1000"></div>
+        </div>
+        <div class="field"><label>Mutual Funds / ETFs <span class="hint">(current NAV)</span></label>
+          <div class="input-wrap"><span class="input-prefix">PKR</span><input type="number" id="mf" value="0" min="0"
+              step="1000"></div>
+        </div>
+        <div class="field"><label>Loans Given <span class="hint">(recoverable)</span></label>
+          <div class="input-wrap"><span class="input-prefix">PKR</span><input type="number" id="loans" value="0" min="0"
+              step="1000"></div>
+        </div>
+        <div class="field"><label>Business Inventory <span class="hint">(trade goods)</span></label>
+          <div class="input-wrap"><span class="input-prefix">PKR</span><input type="number" id="inventory" value="0"
+              min="0" step="1000"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ DEDUCTIONS ══ -->
+    <div class="panel">
+      <div class="panel-header">
+        <span class="panel-icon">🔻</span>
+        <div>
+          <div class="panel-title">Liabilities & Deductions</div>
+          <div class="panel-subtitle">قرض، واجبات اور کٹوتیاں</div>
+        </div>
+      </div>
+      <div class="panel-body">
+        <div class="field"><label>Debts Owed <span class="hint">(what you owe)</span></label>
+          <div class="input-wrap"><span class="input-prefix">PKR</span><input type="number" id="debts" value="0" min="0"
+              step="1000"></div>
+        </div>
+        <div class="field"><label>Immediate Expenses Due <span class="hint">(rent, bills)</span></label>
+          <div class="input-wrap"><span class="input-prefix">PKR</span><input type="number" id="expenses" value="0"
+              min="0" step="1000"></div>
+        </div>
+        <div class="field"><label>Taxes Owed</label>
+          <div class="input-wrap"><span class="input-prefix">PKR</span><input type="number" id="taxes" value="0" min="0"
+              step="1000"></div>
+        </div>
+        <div class="note-box">Exempt: personal home, car, clothing, furniture, tools of trade. Do not include their
+          value.</div>
+      </div>
+    </div>
+
+    <!-- ══ CALCULATE ══ -->
+    <div class="calc-btn-wrap">
+      <button class="calc-btn" onclick="calculate()">
+        <span class="arabic">احسب</span>
+        Calculate My Zakat
+        <span class="arabic">زکوٰۃ</span>
+      </button>
+    </div>
+
+    <!-- ══ RESULTS ══ -->
+    <div class="panel results-panel" id="resultsPanel">
+      <div class="panel-header">
+        <span class="panel-icon">📋</span>
+        <div>
+          <div class="panel-title">Detailed Zakat Breakdown</div>
+          <div class="panel-subtitle">ہر زمرے پر 2.5% — تفصیلی حساب</div>
+        </div>
+      </div>
+      <div id="nisabStatusBar" class="nisab-status"></div>
+      <div class="panel-body">
+        <table class="breakdown-table">
+          <thead>
+            <tr>
+              <th style="width:26%">Asset Category</th>
+              <th style="width:20%">Your Value</th>
+              <th style="width:17%">Zakat Due</th>
+              <th style="width:37%">How it was calculated</th>
+            </tr>
+          </thead>
+          <tbody id="breakdownBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ══ REFERENCES ══ -->
+    <div class="panel" id="referencesPanel" style="grid-column:1/-1;display:none">
+      <div class="panel-header">
+        <span class="panel-icon">📖</span>
+        <div>
+          <div class="panel-title">Quranic Verses & Hadith References</div>
+          <div class="panel-subtitle">قرآن · صحیح بخاری · صحیح مسلم · ترمذی — حوالہ نمبر سمیت</div>
+        </div>
+      </div>
+      <div class="panel-body">
+
+        <!-- ── QURAN ── -->
+        <div class="ref-section-title">
+          <h3>Quran — القرآن الكريم</h3>
+          <div class="line"></div>
+        </div>
+
+        <div class="ref-card">
+          <div class="ref-hadith">"And establish prayer and give Zakat, and whatever good you put forward for yourselves
+            — you will find it with Allah. Indeed, Allah is Seeing of what you do."</div>
+          <div class="ref-source">📖 Quran 2:110 — سورة البقرة، الآية ١١٠ · Command to give Zakat alongside prayer</div>
+        </div>
+
+        <div class="ref-card">
+          <div class="ref-hadith">"Indeed, those who believe and do righteous deeds and establish prayer and give Zakat
+            will have their reward with their Lord, and there will be no fear concerning them, nor will they grieve."
           </div>
-          <div class="field">
-            <div class="input-wrap">
-              <span class="input-prefix">PKR</span>
-              <input type="number" id="goldPriceInput" value="270000" min="0" step="100" oninput="syncGP()">
-            </div>
-            <div class="conv-note" id="gpNote">1 Tola = 11.664g · Per gram ≈ PKR 23,148</div>
-          </div>
-          <div style="font-size:.67rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--moss);margin-bottom:.3rem">Nisab (Gold)</div>
-          <div class="nisab-mini-grid">
-            <div class="nc"><div class="nc-title">7.5 Tola</div><div class="nc-value" id="gn1">—</div><div class="nc-sub">87.48g standard</div></div>
-            <div class="nc"><div class="nc-title">85g Intl.</div><div class="nc-value" id="gn2">—</div><div class="nc-sub">≈7.29 Tola</div></div>
+          <div class="ref-source">📖 Quran 2:277 — سورة البقرة، الآية ٢٧٧ · Promise of reward for those who pay Zakat
           </div>
         </div>
 
-        <div class="price-card">
-          <div class="price-card-label">🥈 Silver Price <span class="tip" title="1 Tola = 11.664g. Silver Nisab = 52.5 Tola (612.36g) in Pakistan. This lower threshold is used.">?</span></div>
-          <div class="unit-tabs" id="spUnitTabs">
-            <button class="unit-tab active" onclick="setSPUnit('tola')">Per Tola</button>
-            <button class="unit-tab" onclick="setSPUnit('gram')">Per Gram</button>
-          </div>
-          <div class="field">
-            <div class="input-wrap">
-              <span class="input-prefix">PKR</span>
-              <input type="number" id="silverPriceInput" value="3200" min="0" step="10" oninput="syncSP()">
-            </div>
-            <div class="conv-note" id="spNote">1 Tola = 11.664g · Per gram ≈ PKR 274</div>
-          </div>
-          <div style="font-size:.67rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--moss);margin-bottom:.3rem">Nisab (Silver) ← used as threshold</div>
-          <div class="nisab-mini-grid">
-            <div class="nc" style="border-color:rgba(201,168,76,.55)"><div class="nc-title">52.5 Tola 🇵🇰</div><div class="nc-value" id="sn1" style="color:var(--gold-dark)">—</div><div class="nc-sub">612.36g · Pakistan</div></div>
-            <div class="nc"><div class="nc-title">595g Intl.</div><div class="nc-value" id="sn2">—</div><div class="nc-sub">≈51.0 Tola</div></div>
-          </div>
+        <div class="ref-card">
+          <div class="ref-hadith">"Take from their wealth a charity (Zakat) by which you purify them and cause them
+            increase, and invoke blessings upon them. Indeed, your invocations are reassurance for them. And Allah is
+            Hearing and Knowing."</div>
+          <div class="ref-source">📖 Quran 9:103 — سورة التوبة، الآية ١٠٣ · Direct command and basis for the 2.5%
+            purification levy</div>
+        </div>
+
+        <div class="ref-card">
+          <div class="ref-hadith">"And those who hoard gold and silver and do not spend it in the way of Allah — give
+            them tidings of a painful punishment. The Day when it will be heated in the fire of Hell and their
+            foreheads, flanks and backs will be branded with it."</div>
+          <div class="ref-source">📖 Quran 9:34-35 — سورة التوبة، الآية ٣٤-٣٥ · Severe warning for withholding Zakat on
+            gold and silver</div>
+        </div>
+
+        <div class="ref-card">
+          <div class="ref-hadith">"And those within whose wealth is a known right — for the petitioner and the
+            deprived."</div>
+          <div class="ref-source">📖 Quran 70:24-25 — سورة المعارج، الآية ٢٤-٢٥ · Affirms that wealth of believers has
+            an obligation toward the needy</div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- ── BUKHARI ── -->
+        <div class="ref-section-title">
+          <h3>Sahih al-Bukhari — صحيح البخاري</h3>
+          <div class="line"></div>
+        </div>
+
+        <div class="ref-card">
+          <div class="ref-hadith">"Islam is built upon five pillars: testifying that there is no deity worthy of worship
+            except Allah and that Muhammad is His messenger, establishing the prayer, paying Zakat, making pilgrimage to
+            the House, and fasting in Ramadan."</div>
+          <div class="ref-source">📗 Sahih al-Bukhari — Kitab al-Iman, Hadith No. 8 · Narrated by Ibn 'Umar (RA) · Zakat
+            is the third pillar of Islam</div>
+        </div>
+
+        <div class="ref-card">
+          <div class="ref-hadith">"Whoever is made wealthy by Allah and does not pay the Zakat of his wealth, on the Day
+            of Resurrection his wealth will be made like a bald-headed poisonous male snake with two black spots over
+            his eyes. The snake will encircle his neck and bite his cheeks and say: 'I am your wealth! I am your
+            treasure!'"</div>
+          <div class="ref-source">📗 Sahih al-Bukhari — Kitab al-Zakat, Hadith No. 1403 · Narrated by Abu Huraira (RA) ·
+            Stern warning for withholding Zakat on wealth</div>
+        </div>
+
+        <div class="ref-card">
+          <div class="ref-hadith">"There is no Zakat on less than five awsuq (of produce), nor on less than five camels,
+            nor on less than five awaq of silver." — Five awaq of silver = 200 dirhams = 52.5 Tola = 612.36g. This is
+            the silver Nisab threshold.</div>
+          <div class="ref-source">📗 Sahih al-Bukhari — Kitab al-Zakat, Hadith No. 1447 · Narrated by Abu Sa'id
+            al-Khudri (RA) · Establishes the silver Nisab of 52.5 Tola used in Pakistan</div>
+        </div>
+
+        <div class="ref-card">
+          <div class="ref-hadith">"When Allah's Messenger sent Mu'adh to Yemen, he said: 'Call the people to testify
+            that there is no deity but Allah, and that I am the Messenger of Allah. If they obey that, tell them that
+            Allah has enjoined on them five prayers each day and night. If they obey that, tell them that Allah has made
+            it obligatory for them to pay Zakat from their property.'"</div>
+          <div class="ref-source">📗 Sahih al-Bukhari — Kitab al-Zakat, Hadith No. 1454 · Narrated by Ibn 'Abbas (RA) ·
+            Confirms Zakat as a binding obligation on all wealth</div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- ── MUSLIM ── -->
+        <div class="ref-section-title">
+          <h3>Sahih Muslim — صحيح مسلم</h3>
+          <div class="line"></div>
+        </div>
+
+        <div class="ref-card">
+          <div class="ref-hadith">"Islam is based on five pillars: the testimony that there is no god but Allah and
+            Muhammad is His messenger, the establishment of prayer, giving of Zakat, Hajj to the House, and the fast of
+            Ramadan."</div>
+          <div class="ref-source">📘 Sahih Muslim — Kitab al-Iman, Hadith No. 16 · Narrated by Ibn 'Umar (RA) · Confirms
+            Zakat as the third pillar</div>
+        </div>
+
+        <div class="ref-card">
+          <div class="ref-hadith">"There is no Zakat on less than five awaq of silver." — This hadith, alongside Bukhari
+            1447, is the primary textual proof that the silver Nisab is 200 dirhams (52.5 Tola / 612.36g).</div>
+          <div class="ref-source">📘 Sahih Muslim — Kitab al-Zakat, Hadith No. 979 · Narrated by Abu Sa'id al-Khudri
+            (RA) · Silver Nisab threshold</div>
+        </div>
+
+        <div class="ref-card">
+          <div class="ref-hadith">"Abu Huraira reported: A man came to the Prophet ﷺ and asked about the best deed. He
+            said: 'Believe in Allah.' He asked: 'Then what?' He said: 'Maintain the ties of kinship.' He asked: 'Then
+            what?' He said: 'Enjoin good and forbid evil.' He asked: 'Then what?' He said: 'Do not give up any voluntary
+            act of worship.' He asked: 'Then what?' He said: 'Pay the obligatory Zakat.'"</div>
+          <div class="ref-source">📘 Sahih Muslim — Kitab al-Iman, Hadith No. 987 · Narrated by Abu Huraira (RA) · Zakat
+            as an act of worship alongside the best of deeds</div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- ── TIRMIDHI ── -->
+        <div class="ref-section-title">
+          <h3>Jami' al-Tirmidhi — جامع الترمذي</h3>
+          <div class="line"></div>
+        </div>
+
+        <div class="ref-card">
+          <div class="ref-hadith">"On silver: for every two hundred dirhams, five dirhams (2.5%) are due." — This hadith
+            explicitly states the 1-in-40 (2.5%) rate on silver, which by scholarly consensus extends to all monetary
+            wealth including gold and cash.</div>
+          <div class="ref-source">📙 Jami' al-Tirmidhi — Kitab al-Zakat, Hadith No. 620 · Narrated by 'Ali ibn Abi Talib
+            (RA) · Graded Hasan (good) by Tirmidhi · Establishes the 2.5% rate</div>
+        </div>
+
+        <div class="ref-card">
+          <div class="ref-hadith">"There is no Zakat on wealth until a year passes over it." — The hawl (one lunar year)
+            condition means wealth must be at or above the Nisab level for a complete lunar year before Zakat becomes
+            obligatory.</div>
+          <div class="ref-source">📙 Jami' al-Tirmidhi — Kitab al-Zakat, Hadith No. 631 · Narrated by Ibn 'Umar (RA) ·
+            Graded Hasan by Tirmidhi · Establishes the hawl condition</div>
+        </div>
+
+        <div class="ref-card">
+          <div class="ref-hadith">"When you have a property that is liable to Zakat, pay its Zakat. And know that among
+            what Zakat is due upon are trade goods." — Trade goods intended for sale (urud al-tijarah) are included in
+            zakatable wealth.</div>
+          <div class="ref-source">📙 Jami' al-Tirmidhi — Kitab al-Zakat, Hadith No. 637 · Narrated by Samura ibn Jundab
+            (RA) · Graded Hasan by Tirmidhi · Basis for Zakat on business inventory and receivables</div>
         </div>
 
       </div>
     </div>
+
   </div>
 
-  <!-- ══ CASH & SAVINGS ══ -->
-  <div class="panel">
-    <div class="panel-header">
-      <span class="panel-icon">💵</span>
-      <div><div class="panel-title">Cash & Savings</div><div class="panel-subtitle">نقدی، بینک بچت اور ڈپازٹ</div></div>
-    </div>
-    <div class="panel-body">
-      <div class="field"><label>Cash in Hand <span class="hint">(notes at home)</span></label><div class="input-wrap"><span class="input-prefix">PKR</span><input type="number" id="cash" value="0" min="0" step="1000"></div></div>
-      <div class="field"><label>Bank Savings <span class="hint">(all accounts)</span></label><div class="input-wrap"><span class="input-prefix">PKR</span><input type="number" id="bank" value="0" min="0" step="1000"></div></div>
-      <div class="field"><label>Fixed / Term Deposits</label><div class="input-wrap"><span class="input-prefix">PKR</span><input type="number" id="fd" value="0" min="0" step="1000"></div></div>
-      <div class="field"><label>Foreign Currency <span class="hint">(PKR equivalent)</span></label><div class="input-wrap"><span class="input-prefix">PKR</span><input type="number" id="forex" value="0" min="0" step="1000"></div></div>
-    </div>
-  </div>
+  <footer>
+    <span class="footer-arabic">وَأَقِيمُوا الصَّلَاةَ وَآتُوا الزَّكَاةَ وَارْكَعُوا مَعَ الرَّاكِعِينَ</span>
+    "Establish prayer, give Zakat, and bow with those who bow." — Quran 2:43 · Follows Hanafi school using Silver Nisab
+    (52.5 Tola / 612.36g). 1 Tola = 11.664g.
+  </footer>
 
-  <!-- ══ GOLD & SILVER ══ -->
-  <div class="panel">
-    <div class="panel-header">
-      <span class="panel-icon">💍</span>
-      <div><div class="panel-title">Gold & Silver Holdings</div><div class="panel-subtitle">سونے اور چاندی کی مقدار درج کریں</div></div>
-    </div>
-    <div class="panel-body">
+  <script>
+    // ══ CONSTANTS ══
+    const TOLA = 11.664;              // grams per Tola
+    const GOLD_NISAB_TOLA = 7.5;   // 87.48g
+    const SILVER_NISAB_TOLA = 52.5;  // 612.36g (Pakistan Hanafi)
+    const ZAKAT_RATE = 0.025;
 
-      <div style="font-size:.76rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--moss);margin-bottom:.38rem">🥇 Gold — enter in your preferred unit</div>
-      <div class="unit-tabs" id="ghUnitTabs">
-        <button class="unit-tab active" onclick="setGHUnit('tola')">Tola</button>
-        <button class="unit-tab" onclick="setGHUnit('gram')">Gram</button>
-        <button class="unit-tab" onclick="setGHUnit('pkr')">PKR Value</button>
-      </div>
-      <div class="field">
-        <label id="ghLabel">Gold Weight <span class="hint">(Tola)</span></label>
-        <div class="input-wrap"><span class="input-prefix" id="ghPfx">Tola</span><input type="number" id="goldHolding" value="0" min="0" step="0.1" oninput="syncGH()"></div>
-        <div class="conv-note" id="ghNote"></div>
-      </div>
+    // ══ STATE ══
+    let gpUnit = 'tola', spUnit = 'tola';
+    let ghUnit = 'tola', shUnit = 'tola';
+    let goldPPG = 0, silverPPG = 0;  // price per gram
 
-      <div class="divider"></div>
+    const fmt = n => n === 0 ? 'PKR 0' : 'PKR ' + Math.round(n).toLocaleString('en-PK');
+    const pkrFmt = n => Math.round(n).toLocaleString('en-PK');
 
-      <div style="font-size:.76rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--moss);margin-bottom:.38rem">🥈 Silver — enter in your preferred unit</div>
-      <div class="unit-tabs" id="shUnitTabs">
-        <button class="unit-tab active" onclick="setSHUnit('tola')">Tola</button>
-        <button class="unit-tab" onclick="setSHUnit('gram')">Gram</button>
-        <button class="unit-tab" onclick="setSHUnit('pkr')">PKR Value</button>
-      </div>
-      <div class="field">
-        <label id="shLabel">Silver Weight <span class="hint">(Tola)</span></label>
-        <div class="input-wrap"><span class="input-prefix" id="shPfx">Tola</span><input type="number" id="silverHolding" value="0" min="0" step="0.1" oninput="syncSH()"></div>
-        <div class="conv-note" id="shNote"></div>
-      </div>
+    // ── GOLD PRICE ──
+    function setGPUnit(u) {
+      gpUnit = u;
+      tabs('gpUnitTabs', u === 'tola' ? 0 : 1);
+      const v = +document.getElementById('goldPriceInput').value || 0;
+      document.getElementById('goldPriceInput').value =
+        u === 'gram' ? Math.round(v / TOLA) : Math.round(v * TOLA);
+      syncGP();
+    }
+    function syncGP() {
+      const v = +document.getElementById('goldPriceInput').value || 0;
+      goldPPG = gpUnit === 'tola' ? v / TOLA : v;
+      document.getElementById('gpNote').textContent = gpUnit === 'tola'
+        ? `1 Tola = ${TOLA}g · Per gram ≈ PKR ${pkrFmt(goldPPG)}`
+        : `Per Tola ≈ PKR ${pkrFmt(goldPPG * TOLA)}`;
+      updateNisab(); syncGH();
+    }
 
-    </div>
-  </div>
+    // ── SILVER PRICE ──
+    function setSPUnit(u) {
+      spUnit = u;
+      tabs('spUnitTabs', u === 'tola' ? 0 : 1);
+      const v = +document.getElementById('silverPriceInput').value || 0;
+      document.getElementById('silverPriceInput').value =
+        u === 'gram' ? Math.round(v / TOLA) : Math.round(v * TOLA);
+      syncSP();
+    }
+    function syncSP() {
+      const v = +document.getElementById('silverPriceInput').value || 0;
+      silverPPG = spUnit === 'tola' ? v / TOLA : v;
+      document.getElementById('spNote').textContent = spUnit === 'tola'
+        ? `1 Tola = ${TOLA}g · Per gram ≈ PKR ${pkrFmt(silverPPG)}`
+        : `Per Tola ≈ PKR ${pkrFmt(silverPPG * TOLA)}`;
+      updateNisab(); syncSH();
+    }
 
-  <!-- ══ INVESTMENTS ══ -->
-  <div class="panel">
-    <div class="panel-header">
-      <span class="panel-icon">📈</span>
-      <div><div class="panel-title">Investments & Receivables</div><div class="panel-subtitle">سرمایہ کاری، شیئرز اور واجب الوصول رقم</div></div>
-    </div>
-    <div class="panel-body">
-      <div class="field"><label>Stocks / Shares <span class="hint">(current market value)</span></label><div class="input-wrap"><span class="input-prefix">PKR</span><input type="number" id="stocks" value="0" min="0" step="1000"></div></div>
-      <div class="field"><label>Mutual Funds / ETFs <span class="hint">(current NAV)</span></label><div class="input-wrap"><span class="input-prefix">PKR</span><input type="number" id="mf" value="0" min="0" step="1000"></div></div>
-      <div class="field"><label>Loans Given <span class="hint">(recoverable)</span></label><div class="input-wrap"><span class="input-prefix">PKR</span><input type="number" id="loans" value="0" min="0" step="1000"></div></div>
-      <div class="field"><label>Business Inventory <span class="hint">(trade goods)</span></label><div class="input-wrap"><span class="input-prefix">PKR</span><input type="number" id="inventory" value="0" min="0" step="1000"></div></div>
-    </div>
-  </div>
+    function updateNisab() {
+      document.getElementById('gn1').textContent = fmt(GOLD_NISAB_TOLA * goldPPG * TOLA);
+      document.getElementById('gn2').textContent = fmt(85 * goldPPG);
+      document.getElementById('sn1').textContent = fmt(SILVER_NISAB_TOLA * silverPPG * TOLA);
+      document.getElementById('sn2').textContent = fmt(595 * silverPPG);
+    }
 
-  <!-- ══ DEDUCTIONS ══ -->
-  <div class="panel">
-    <div class="panel-header">
-      <span class="panel-icon">🔻</span>
-      <div><div class="panel-title">Liabilities & Deductions</div><div class="panel-subtitle">قرض، واجبات اور کٹوتیاں</div></div>
-    </div>
-    <div class="panel-body">
-      <div class="field"><label>Debts Owed <span class="hint">(what you owe)</span></label><div class="input-wrap"><span class="input-prefix">PKR</span><input type="number" id="debts" value="0" min="0" step="1000"></div></div>
-      <div class="field"><label>Immediate Expenses Due <span class="hint">(rent, bills)</span></label><div class="input-wrap"><span class="input-prefix">PKR</span><input type="number" id="expenses" value="0" min="0" step="1000"></div></div>
-      <div class="field"><label>Taxes Owed</label><div class="input-wrap"><span class="input-prefix">PKR</span><input type="number" id="taxes" value="0" min="0" step="1000"></div></div>
-      <div class="note-box">Exempt: personal home, car, clothing, furniture, tools of trade. Do not include their value.</div>
-    </div>
-  </div>
+    // ── GOLD HOLDING ──
+    function setGHUnit(u) {
+      ghUnit = u;
+      tabs('ghUnitTabs', u === 'tola' ? 0 : u === 'gram' ? 1 : 2);
+      document.getElementById('goldHolding').value = 0;
+      const lbl = document.getElementById('ghLabel');
+      const pfx = document.getElementById('ghPfx');
+      lbl.innerHTML = u === 'tola' ? 'Gold Weight <span class="hint">(Tola)</span>'
+        : u === 'gram' ? 'Gold Weight <span class="hint">(grams)</span>'
+          : 'Gold Value <span class="hint">(PKR amount)</span>';
+      pfx.textContent = u === 'tola' ? 'Tola' : u === 'gram' ? 'g' : 'PKR';
+      document.getElementById('ghNote').textContent = '';
+    }
+    function syncGH() {
+      const v = +document.getElementById('goldHolding').value || 0;
+      if (!v) { document.getElementById('ghNote').textContent = ''; return; }
+      let g = ghUnit === 'tola' ? v * TOLA : ghUnit === 'gram' ? v : (goldPPG > 0 ? v / goldPPG : 0);
+      const pkr = g * goldPPG;
+      document.getElementById('ghNote').textContent =
+        `≈ ${(g / TOLA).toFixed(3)} Tola · ${g.toFixed(3)}g · ${fmt(pkr)}`;
+    }
 
-  <!-- ══ CALCULATE ══ -->
-  <div class="calc-btn-wrap">
-    <button class="calc-btn" onclick="calculate()">
-      <span class="arabic">احسب</span>
-      Calculate My Zakat
-      <span class="arabic">زکوٰۃ</span>
-    </button>
-  </div>
+    // ── SILVER HOLDING ──
+    function setSHUnit(u) {
+      shUnit = u;
+      tabs('shUnitTabs', u === 'tola' ? 0 : u === 'gram' ? 1 : 2);
+      document.getElementById('silverHolding').value = 0;
+      const lbl = document.getElementById('shLabel');
+      const pfx = document.getElementById('shPfx');
+      lbl.innerHTML = u === 'tola' ? 'Silver Weight <span class="hint">(Tola)</span>'
+        : u === 'gram' ? 'Silver Weight <span class="hint">(grams)</span>'
+          : 'Silver Value <span class="hint">(PKR amount)</span>';
+      pfx.textContent = u === 'tola' ? 'Tola' : u === 'gram' ? 'g' : 'PKR';
+      document.getElementById('shNote').textContent = '';
+    }
+    function syncSH() {
+      const v = +document.getElementById('silverHolding').value || 0;
+      if (!v) { document.getElementById('shNote').textContent = ''; return; }
+      let g = shUnit === 'tola' ? v * TOLA : shUnit === 'gram' ? v : (silverPPG > 0 ? v / silverPPG : 0);
+      const pkr = g * silverPPG;
+      document.getElementById('shNote').textContent =
+        `≈ ${(g / TOLA).toFixed(3)} Tola · ${g.toFixed(3)}g · ${fmt(pkr)}`;
+    }
 
-  <!-- ══ RESULTS ══ -->
-  <div class="panel results-panel" id="resultsPanel">
-    <div class="panel-header">
-      <span class="panel-icon">📋</span>
-      <div><div class="panel-title">Detailed Zakat Breakdown</div><div class="panel-subtitle">ہر زمرے پر 2.5% — تفصیلی حساب</div></div>
-    </div>
-    <div id="nisabStatusBar" class="nisab-status"></div>
-    <div class="panel-body">
-      <table class="breakdown-table">
-        <thead>
-          <tr>
-            <th style="width:26%">Asset Category</th>
-            <th style="width:20%">Your Value</th>
-            <th style="width:17%">Zakat Due</th>
-            <th style="width:37%">How it was calculated</th>
-          </tr>
-        </thead>
-        <tbody id="breakdownBody"></tbody>
-      </table>
-    </div>
-  </div>
+    // ── HELPER ──
+    function tabs(id, activeIdx) {
+      document.querySelectorAll('#' + id + ' .unit-tab').forEach((b, i) => b.classList.toggle('active', i === activeIdx));
+    }
+    function getVal(id) { return +document.getElementById(id).value || 0; }
 
-  <!-- ══ REFERENCES ══ -->
-  <div class="panel" id="referencesPanel" style="grid-column:1/-1;display:none">
-    <div class="panel-header">
-      <span class="panel-icon">📖</span>
-      <div><div class="panel-title">Quranic Verses & Hadith References</div><div class="panel-subtitle">قرآن · صحیح بخاری · صحیح مسلم · ترمذی — حوالہ نمبر سمیت</div></div>
-    </div>
-    <div class="panel-body">
+    // ── INIT ──
+    document.addEventListener('DOMContentLoaded', () => { syncGP(); syncSP(); });
 
-      <!-- ── QURAN ── -->
-      <div class="ref-section-title"><h3>Quran — القرآن الكريم</h3><div class="line"></div></div>
+    // ══ CALCULATE ══
+    function calculate() {
+      syncGP(); syncSP();
 
-      <div class="ref-card">
-        <div class="ref-hadith">"And establish prayer and give Zakat, and whatever good you put forward for yourselves — you will find it with Allah. Indeed, Allah is Seeing of what you do."</div>
-        <div class="ref-source">📖 Quran 2:110 — سورة البقرة، الآية ١١٠ · Command to give Zakat alongside prayer</div>
-      </div>
+      const silverNisabPKR = SILVER_NISAB_TOLA * silverPPG * TOLA;
+      const goldNisabPKR = GOLD_NISAB_TOLA * goldPPG * TOLA;
+      const gpTola = pkrFmt(goldPPG * TOLA);
+      const spTola = pkrFmt(silverPPG * TOLA);
 
-      <div class="ref-card">
-        <div class="ref-hadith">"Indeed, those who believe and do righteous deeds and establish prayer and give Zakat will have their reward with their Lord, and there will be no fear concerning them, nor will they grieve."</div>
-        <div class="ref-source">📖 Quran 2:277 — سورة البقرة، الآية ٢٧٧ · Promise of reward for those who pay Zakat</div>
-      </div>
+      // Gold holding → grams → PKR
+      const ghv = getVal('goldHolding');
+      const goldG = ghUnit === 'tola' ? ghv * TOLA : ghUnit === 'gram' ? ghv : (goldPPG > 0 ? ghv / goldPPG : 0);
+      const goldTola = goldG / TOLA;
+      const goldPKR = goldG * goldPPG;
 
-      <div class="ref-card">
-        <div class="ref-hadith">"Take from their wealth a charity (Zakat) by which you purify them and cause them increase, and invoke blessings upon them. Indeed, your invocations are reassurance for them. And Allah is Hearing and Knowing."</div>
-        <div class="ref-source">📖 Quran 9:103 — سورة التوبة، الآية ١٠٣ · Direct command and basis for the 2.5% purification levy</div>
-      </div>
+      // Silver holding → grams → PKR
+      const shv = getVal('silverHolding');
+      const silverG = shUnit === 'tola' ? shv * TOLA : shUnit === 'gram' ? shv : (silverPPG > 0 ? shv / silverPPG : 0);
+      const silverTola = silverG / TOLA;
+      const silverPKR = silverG * silverPPG;
 
-      <div class="ref-card">
-        <div class="ref-hadith">"And those who hoard gold and silver and do not spend it in the way of Allah — give them tidings of a painful punishment. The Day when it will be heated in the fire of Hell and their foreheads, flanks and backs will be branded with it."</div>
-        <div class="ref-source">📖 Quran 9:34-35 — سورة التوبة، الآية ٣٤-٣٥ · Severe warning for withholding Zakat on gold and silver</div>
-      </div>
+      const cash = getVal('cash'), bank = getVal('bank'), fd = getVal('fd'), forex = getVal('forex');
+      const stocks = getVal('stocks'), mf = getVal('mf'), loans = getVal('loans'), inv = getVal('inventory');
+      const debts = getVal('debts'), exp = getVal('expenses'), taxes = getVal('taxes');
+      const totalDed = debts + exp + taxes;
 
-      <div class="ref-card">
-        <div class="ref-hadith">"And those within whose wealth is a known right — for the petitioner and the deprived."</div>
-        <div class="ref-source">📖 Quran 70:24-25 — سورة المعارج، الآية ٢٤-٢٥ · Affirms that wealth of believers has an obligation toward the needy</div>
-      </div>
-
-      <div class="divider"></div>
-
-      <!-- ── BUKHARI ── -->
-      <div class="ref-section-title"><h3>Sahih al-Bukhari — صحيح البخاري</h3><div class="line"></div></div>
-
-      <div class="ref-card">
-        <div class="ref-hadith">"Islam is built upon five pillars: testifying that there is no deity worthy of worship except Allah and that Muhammad is His messenger, establishing the prayer, paying Zakat, making pilgrimage to the House, and fasting in Ramadan."</div>
-        <div class="ref-source">📗 Sahih al-Bukhari — Kitab al-Iman, Hadith No. 8 · Narrated by Ibn 'Umar (RA) · Zakat is the third pillar of Islam</div>
-      </div>
-
-      <div class="ref-card">
-        <div class="ref-hadith">"Whoever is made wealthy by Allah and does not pay the Zakat of his wealth, on the Day of Resurrection his wealth will be made like a bald-headed poisonous male snake with two black spots over his eyes. The snake will encircle his neck and bite his cheeks and say: 'I am your wealth! I am your treasure!'"</div>
-        <div class="ref-source">📗 Sahih al-Bukhari — Kitab al-Zakat, Hadith No. 1403 · Narrated by Abu Huraira (RA) · Stern warning for withholding Zakat on wealth</div>
-      </div>
-
-      <div class="ref-card">
-        <div class="ref-hadith">"There is no Zakat on less than five awsuq (of produce), nor on less than five camels, nor on less than five awaq of silver." — Five awaq of silver = 200 dirhams = 52.5 Tola = 612.36g. This is the silver Nisab threshold.</div>
-        <div class="ref-source">📗 Sahih al-Bukhari — Kitab al-Zakat, Hadith No. 1447 · Narrated by Abu Sa'id al-Khudri (RA) · Establishes the silver Nisab of 52.5 Tola used in Pakistan</div>
-      </div>
-
-      <div class="ref-card">
-        <div class="ref-hadith">"When Allah's Messenger sent Mu'adh to Yemen, he said: 'Call the people to testify that there is no deity but Allah, and that I am the Messenger of Allah. If they obey that, tell them that Allah has enjoined on them five prayers each day and night. If they obey that, tell them that Allah has made it obligatory for them to pay Zakat from their property.'"</div>
-        <div class="ref-source">📗 Sahih al-Bukhari — Kitab al-Zakat, Hadith No. 1454 · Narrated by Ibn 'Abbas (RA) · Confirms Zakat as a binding obligation on all wealth</div>
-      </div>
-
-      <div class="divider"></div>
-
-      <!-- ── MUSLIM ── -->
-      <div class="ref-section-title"><h3>Sahih Muslim — صحيح مسلم</h3><div class="line"></div></div>
-
-      <div class="ref-card">
-        <div class="ref-hadith">"Islam is based on five pillars: the testimony that there is no god but Allah and Muhammad is His messenger, the establishment of prayer, giving of Zakat, Hajj to the House, and the fast of Ramadan."</div>
-        <div class="ref-source">📘 Sahih Muslim — Kitab al-Iman, Hadith No. 16 · Narrated by Ibn 'Umar (RA) · Confirms Zakat as the third pillar</div>
-      </div>
-
-      <div class="ref-card">
-        <div class="ref-hadith">"There is no Zakat on less than five awaq of silver." — This hadith, alongside Bukhari 1447, is the primary textual proof that the silver Nisab is 200 dirhams (52.5 Tola / 612.36g).</div>
-        <div class="ref-source">📘 Sahih Muslim — Kitab al-Zakat, Hadith No. 979 · Narrated by Abu Sa'id al-Khudri (RA) · Silver Nisab threshold</div>
-      </div>
-
-      <div class="ref-card">
-        <div class="ref-hadith">"Abu Huraira reported: A man came to the Prophet ﷺ and asked about the best deed. He said: 'Believe in Allah.' He asked: 'Then what?' He said: 'Maintain the ties of kinship.' He asked: 'Then what?' He said: 'Enjoin good and forbid evil.' He asked: 'Then what?' He said: 'Do not give up any voluntary act of worship.' He asked: 'Then what?' He said: 'Pay the obligatory Zakat.'"</div>
-        <div class="ref-source">📘 Sahih Muslim — Kitab al-Iman, Hadith No. 987 · Narrated by Abu Huraira (RA) · Zakat as an act of worship alongside the best of deeds</div>
-      </div>
-
-      <div class="divider"></div>
-
-      <!-- ── TIRMIDHI ── -->
-      <div class="ref-section-title"><h3>Jami' al-Tirmidhi — جامع الترمذي</h3><div class="line"></div></div>
-
-      <div class="ref-card">
-        <div class="ref-hadith">"On silver: for every two hundred dirhams, five dirhams (2.5%) are due." — This hadith explicitly states the 1-in-40 (2.5%) rate on silver, which by scholarly consensus extends to all monetary wealth including gold and cash.</div>
-        <div class="ref-source">📙 Jami' al-Tirmidhi — Kitab al-Zakat, Hadith No. 620 · Narrated by 'Ali ibn Abi Talib (RA) · Graded Hasan (good) by Tirmidhi · Establishes the 2.5% rate</div>
-      </div>
-
-      <div class="ref-card">
-        <div class="ref-hadith">"There is no Zakat on wealth until a year passes over it." — The hawl (one lunar year) condition means wealth must be at or above the Nisab level for a complete lunar year before Zakat becomes obligatory.</div>
-        <div class="ref-source">📙 Jami' al-Tirmidhi — Kitab al-Zakat, Hadith No. 631 · Narrated by Ibn 'Umar (RA) · Graded Hasan by Tirmidhi · Establishes the hawl condition</div>
-      </div>
-
-      <div class="ref-card">
-        <div class="ref-hadith">"When you have a property that is liable to Zakat, pay its Zakat. And know that among what Zakat is due upon are trade goods." — Trade goods intended for sale (urud al-tijarah) are included in zakatable wealth.</div>
-        <div class="ref-source">📙 Jami' al-Tirmidhi — Kitab al-Zakat, Hadith No. 637 · Narrated by Samura ibn Jundab (RA) · Graded Hasan by Tirmidhi · Basis for Zakat on business inventory and receivables</div>
-      </div>
-
-    </div>
-  </div>
-
-</div>
-
-<footer>
-  <span class="footer-arabic">وَأَقِيمُوا الصَّلَاةَ وَآتُوا الزَّكَاةَ وَارْكَعُوا مَعَ الرَّاكِعِينَ</span>
-  "Establish prayer, give Zakat, and bow with those who bow." — Quran 2:43 · Follows Hanafi school using Silver Nisab (52.5 Tola / 612.36g). 1 Tola = 11.664g.
-</footer>
-
-<script>
-// ══ CONSTANTS ══
-const TOLA = 11.664;              // grams per Tola
-const GOLD_NISAB_TOLA   = 7.5;   // 87.48g
-const SILVER_NISAB_TOLA = 52.5;  // 612.36g (Pakistan Hanafi)
-const ZAKAT_RATE = 0.025;
-
-// ══ STATE ══
-let gpUnit = 'tola', spUnit = 'tola';
-let ghUnit = 'tola', shUnit = 'tola';
-let goldPPG = 0, silverPPG = 0;  // price per gram
-
-const fmt = n => n === 0 ? 'PKR 0' : 'PKR ' + Math.round(n).toLocaleString('en-PK');
-const pkrFmt = n => Math.round(n).toLocaleString('en-PK');
-
-// ── GOLD PRICE ──
-function setGPUnit(u) {
-  gpUnit = u;
-  tabs('gpUnitTabs', u === 'tola' ? 0 : 1);
-  const v = +document.getElementById('goldPriceInput').value || 0;
-  document.getElementById('goldPriceInput').value =
-    u === 'gram' ? Math.round(v / TOLA) : Math.round(v * TOLA);
-  syncGP();
-}
-function syncGP() {
-  const v = +document.getElementById('goldPriceInput').value || 0;
-  goldPPG = gpUnit === 'tola' ? v / TOLA : v;
-  document.getElementById('gpNote').textContent = gpUnit === 'tola'
-    ? `1 Tola = ${TOLA}g · Per gram ≈ PKR ${pkrFmt(goldPPG)}`
-    : `Per Tola ≈ PKR ${pkrFmt(goldPPG * TOLA)}`;
-  updateNisab(); syncGH();
-}
-
-// ── SILVER PRICE ──
-function setSPUnit(u) {
-  spUnit = u;
-  tabs('spUnitTabs', u === 'tola' ? 0 : 1);
-  const v = +document.getElementById('silverPriceInput').value || 0;
-  document.getElementById('silverPriceInput').value =
-    u === 'gram' ? Math.round(v / TOLA) : Math.round(v * TOLA);
-  syncSP();
-}
-function syncSP() {
-  const v = +document.getElementById('silverPriceInput').value || 0;
-  silverPPG = spUnit === 'tola' ? v / TOLA : v;
-  document.getElementById('spNote').textContent = spUnit === 'tola'
-    ? `1 Tola = ${TOLA}g · Per gram ≈ PKR ${pkrFmt(silverPPG)}`
-    : `Per Tola ≈ PKR ${pkrFmt(silverPPG * TOLA)}`;
-  updateNisab(); syncSH();
-}
-
-function updateNisab() {
-  document.getElementById('gn1').textContent = fmt(GOLD_NISAB_TOLA * goldPPG * TOLA);
-  document.getElementById('gn2').textContent = fmt(85 * goldPPG);
-  document.getElementById('sn1').textContent = fmt(SILVER_NISAB_TOLA * silverPPG * TOLA);
-  document.getElementById('sn2').textContent = fmt(595 * silverPPG);
-}
-
-// ── GOLD HOLDING ──
-function setGHUnit(u) {
-  ghUnit = u;
-  tabs('ghUnitTabs', u === 'tola' ? 0 : u === 'gram' ? 1 : 2);
-  document.getElementById('goldHolding').value = 0;
-  const lbl = document.getElementById('ghLabel');
-  const pfx = document.getElementById('ghPfx');
-  lbl.innerHTML = u === 'tola' ? 'Gold Weight <span class="hint">(Tola)</span>'
-                : u === 'gram' ? 'Gold Weight <span class="hint">(grams)</span>'
-                : 'Gold Value <span class="hint">(PKR amount)</span>';
-  pfx.textContent = u === 'tola' ? 'Tola' : u === 'gram' ? 'g' : 'PKR';
-  document.getElementById('ghNote').textContent = '';
-}
-function syncGH() {
-  const v = +document.getElementById('goldHolding').value || 0;
-  if (!v) { document.getElementById('ghNote').textContent = ''; return; }
-  let g = ghUnit === 'tola' ? v * TOLA : ghUnit === 'gram' ? v : (goldPPG > 0 ? v / goldPPG : 0);
-  const pkr = g * goldPPG;
-  document.getElementById('ghNote').textContent =
-    `≈ ${(g/TOLA).toFixed(3)} Tola · ${g.toFixed(3)}g · ${fmt(pkr)}`;
-}
-
-// ── SILVER HOLDING ──
-function setSHUnit(u) {
-  shUnit = u;
-  tabs('shUnitTabs', u === 'tola' ? 0 : u === 'gram' ? 1 : 2);
-  document.getElementById('silverHolding').value = 0;
-  const lbl = document.getElementById('shLabel');
-  const pfx = document.getElementById('shPfx');
-  lbl.innerHTML = u === 'tola' ? 'Silver Weight <span class="hint">(Tola)</span>'
-                : u === 'gram' ? 'Silver Weight <span class="hint">(grams)</span>'
-                : 'Silver Value <span class="hint">(PKR amount)</span>';
-  pfx.textContent = u === 'tola' ? 'Tola' : u === 'gram' ? 'g' : 'PKR';
-  document.getElementById('shNote').textContent = '';
-}
-function syncSH() {
-  const v = +document.getElementById('silverHolding').value || 0;
-  if (!v) { document.getElementById('shNote').textContent = ''; return; }
-  let g = shUnit === 'tola' ? v * TOLA : shUnit === 'gram' ? v : (silverPPG > 0 ? v / silverPPG : 0);
-  const pkr = g * silverPPG;
-  document.getElementById('shNote').textContent =
-    `≈ ${(g/TOLA).toFixed(3)} Tola · ${g.toFixed(3)}g · ${fmt(pkr)}`;
-}
-
-// ── HELPER ──
-function tabs(id, activeIdx) {
-  document.querySelectorAll('#'+id+' .unit-tab').forEach((b,i) => b.classList.toggle('active', i === activeIdx));
-}
-function getVal(id) { return +document.getElementById(id).value || 0; }
-
-// ── INIT ──
-document.addEventListener('DOMContentLoaded', () => { syncGP(); syncSP(); });
-
-// ══ CALCULATE ══
-function calculate() {
-  syncGP(); syncSP();
-
-  const silverNisabPKR = SILVER_NISAB_TOLA * silverPPG * TOLA;
-  const goldNisabPKR   = GOLD_NISAB_TOLA   * goldPPG   * TOLA;
-  const gpTola = pkrFmt(goldPPG * TOLA);
-  const spTola = pkrFmt(silverPPG * TOLA);
-
-  // Gold holding → grams → PKR
-  const ghv = getVal('goldHolding');
-  const goldG = ghUnit === 'tola' ? ghv * TOLA : ghUnit === 'gram' ? ghv : (goldPPG > 0 ? ghv / goldPPG : 0);
-  const goldTola = goldG / TOLA;
-  const goldPKR  = goldG * goldPPG;
-
-  // Silver holding → grams → PKR
-  const shv = getVal('silverHolding');
-  const silverG = shUnit === 'tola' ? shv * TOLA : shUnit === 'gram' ? shv : (silverPPG > 0 ? shv / silverPPG : 0);
-  const silverTola = silverG / TOLA;
-  const silverPKR  = silverG * silverPPG;
-
-  const cash = getVal('cash'), bank = getVal('bank'), fd = getVal('fd'), forex = getVal('forex');
-  const stocks = getVal('stocks'), mf = getVal('mf'), loans = getVal('loans'), inv = getVal('inventory');
-  const debts = getVal('debts'), exp = getVal('expenses'), taxes = getVal('taxes');
-  const totalDed = debts + exp + taxes;
-
-  const cats = [
-    {
-      name: 'Cash in Hand', arabic: 'ہاتھ میں نقد رقم', value: cash,
-      exp: `Cash physically held is fully zakatable at face value. Cash is wealth (مال) and subject to Zakat once Nisab is met for a full lunar year.<br>Formula: ${fmt(cash)} × 2.5% = <strong>${fmt(cash*ZAKAT_RATE)}</strong>`,
-      ref: 'Quran 9:103 · Sahih Bukhari 1454 · Sahih Muslim 979'
-    },
-    {
-      name: 'Bank Savings', arabic: 'بینک میں جمع رقم', value: bank,
-      exp: `Bank balances are liquid owned wealth, equivalent to cash in hand in Islamic jurisprudence. All savings and current account amounts are included at face value.<br>Formula: ${fmt(bank)} × 2.5% = <strong>${fmt(bank*ZAKAT_RATE)}</strong>`,
-      ref: 'Quran 9:103 · Sahih Bukhari 1454 · Sahih Muslim 979'
-    },
-    {
-      name: 'Fixed / Term Deposits', arabic: 'میعادی ڈپازٹ', value: fd,
-      exp: `The principal of term deposits is owned wealth and fully zakatable. Only the original capital is included — riba (interest) earned is excluded and should be disposed of separately.<br>Formula: ${fmt(fd)} × 2.5% = <strong>${fmt(fd*ZAKAT_RATE)}</strong>`,
-      ref: 'Quran 9:103 · Sahih Bukhari 1454 · Sahih Muslim 979'
-    },
-    {
-      name: 'Foreign Currency', arabic: 'غیر ملکی کرنسی', value: forex,
-      exp: `Foreign currency holdings are monetary wealth and zakatable at the current PKR exchange rate equivalent. Currency is treated as cash in Islamic jurisprudence.<br>Formula: ${fmt(forex)} × 2.5% = <strong>${fmt(forex*ZAKAT_RATE)}</strong>`,
-      ref: 'Quran 9:103 · Sahih Bukhari 1454 · Sahih Muslim 979'
-    },
-    {
-      name: `Gold — ${goldTola.toFixed(3)} Tola (${goldG.toFixed(2)}g)`,
-      arabic: 'سونا — وزن اور قیمت',
-      value: goldPKR,
-      exp: `Weight: <strong>${goldTola.toFixed(3)} Tola = ${goldG.toFixed(2)}g</strong><br>
+      const cats = [
+        {
+          name: 'Cash in Hand', arabic: 'ہاتھ میں نقد رقم', value: cash,
+          exp: `Cash physically held is fully zakatable at face value. Cash is wealth (مال) and subject to Zakat once Nisab is met for a full lunar year.<br>Formula: ${fmt(cash)} × 2.5% = <strong>${fmt(cash * ZAKAT_RATE)}</strong>`,
+          ref: 'Quran 9:103 · Sahih Bukhari 1454 · Sahih Muslim 979'
+        },
+        {
+          name: 'Bank Savings', arabic: 'بینک میں جمع رقم', value: bank,
+          exp: `Bank balances are liquid owned wealth, equivalent to cash in hand in Islamic jurisprudence. All savings and current account amounts are included at face value.<br>Formula: ${fmt(bank)} × 2.5% = <strong>${fmt(bank * ZAKAT_RATE)}</strong>`,
+          ref: 'Quran 9:103 · Sahih Bukhari 1454 · Sahih Muslim 979'
+        },
+        {
+          name: 'Fixed / Term Deposits', arabic: 'میعادی ڈپازٹ', value: fd,
+          exp: `The principal of term deposits is owned wealth and fully zakatable. Only the original capital is included — riba (interest) earned is excluded and should be disposed of separately.<br>Formula: ${fmt(fd)} × 2.5% = <strong>${fmt(fd * ZAKAT_RATE)}</strong>`,
+          ref: 'Quran 9:103 · Sahih Bukhari 1454 · Sahih Muslim 979'
+        },
+        {
+          name: 'Foreign Currency', arabic: 'غیر ملکی کرنسی', value: forex,
+          exp: `Foreign currency holdings are monetary wealth and zakatable at the current PKR exchange rate equivalent. Currency is treated as cash in Islamic jurisprudence.<br>Formula: ${fmt(forex)} × 2.5% = <strong>${fmt(forex * ZAKAT_RATE)}</strong>`,
+          ref: 'Quran 9:103 · Sahih Bukhari 1454 · Sahih Muslim 979'
+        },
+        {
+          name: `Gold — ${goldTola.toFixed(3)} Tola (${goldG.toFixed(2)}g)`,
+          arabic: 'سونا — وزن اور قیمت',
+          value: goldPKR,
+          exp: `Weight: <strong>${goldTola.toFixed(3)} Tola = ${goldG.toFixed(2)}g</strong><br>
             Rate: PKR ${gpTola}/Tola ÷ ${TOLA}g = PKR ${pkrFmt(goldPPG)}/g<br>
             Value: ${goldTola.toFixed(3)} Tola × PKR ${gpTola} = ${fmt(goldPKR)}<br>
             Gold Nisab: 7.5 Tola (87.48g) = ${fmt(goldNisabPKR)}<br>
-            Formula: ${fmt(goldPKR)} × 2.5% = <strong>${fmt(goldPKR*ZAKAT_RATE)}</strong>`,
-      ref: "Quran 9:34-35 · Sahih Bukhari 1404 · Sahih Muslim 987 · Tirmidhi 620"
-    },
-    {
-      name: `Silver — ${silverTola.toFixed(3)} Tola (${silverG.toFixed(2)}g)`,
-      arabic: 'چاندی — وزن اور قیمت',
-      value: silverPKR,
-      exp: `Weight: <strong>${silverTola.toFixed(3)} Tola = ${silverG.toFixed(2)}g</strong><br>
+            Formula: ${fmt(goldPKR)} × 2.5% = <strong>${fmt(goldPKR * ZAKAT_RATE)}</strong>`,
+          ref: "Quran 9:34-35 · Sahih Bukhari 1404 · Sahih Muslim 987 · Tirmidhi 620"
+        },
+        {
+          name: `Silver — ${silverTola.toFixed(3)} Tola (${silverG.toFixed(2)}g)`,
+          arabic: 'چاندی — وزن اور قیمت',
+          value: silverPKR,
+          exp: `Weight: <strong>${silverTola.toFixed(3)} Tola = ${silverG.toFixed(2)}g</strong><br>
             Rate: PKR ${spTola}/Tola ÷ ${TOLA}g = PKR ${pkrFmt(silverPPG)}/g<br>
             Value: ${silverTola.toFixed(3)} Tola × PKR ${spTola} = ${fmt(silverPKR)}<br>
             Silver Nisab 🇵🇰: 52.5 Tola (612.36g) = ${fmt(silverNisabPKR)}<br>
-            Formula: ${fmt(silverPKR)} × 2.5% = <strong>${fmt(silverPKR*ZAKAT_RATE)}</strong>`,
-      ref: "Quran 9:34-35 · Sahih Bukhari 1447 · Sahih Muslim 979 · Tirmidhi 620"
-    },
-    {
-      name: 'Stocks & Shares', arabic: 'حصص اور شیئرز', value: stocks,
-      exp: `Stocks held for trading are zakatable at current market value — they represent owned monetary wealth. The Prophet ﷺ established Zakat on all wealth intended for growth and trade.<br>Formula: ${fmt(stocks)} × 2.5% = <strong>${fmt(stocks*ZAKAT_RATE)}</strong>`,
-      ref: 'Quran 9:103 · Sahih Bukhari 1454 · Sahih Muslim 979'
-    },
-    {
-      name: 'Mutual Funds / ETFs', arabic: 'میوچل فنڈز اور سرمایہ کاری', value: mf,
-      exp: `Mutual fund units are zakatable on their current NAV (Net Asset Value). They represent ownership in underlying zakatable assets. Islamic fund managers may provide a per-unit zakatable amount — use that if available.<br>Formula: ${fmt(mf)} × 2.5% = <strong>${fmt(mf*ZAKAT_RATE)}</strong>`,
-      ref: 'Quran 9:103 · Sahih Bukhari 1454 · Sahih Muslim 979'
-    },
-    {
-      name: 'Loans Given (Receivable)', arabic: 'دیا ہوا قرض — واپسی متوقع', value: loans,
-      exp: `Money owed to you remains your property and is part of your zakatable wealth. If recovery is uncertain, scholars permit deferring Zakat until the amount is actually received.<br>Formula: ${fmt(loans)} × 2.5% = <strong>${fmt(loans*ZAKAT_RATE)}</strong>`,
-      ref: 'Quran 9:103 · Sahih Bukhari 1454 · Tirmidhi 637'
-    },
-    {
-      name: 'Business Inventory', arabic: 'تجارتی مال و سامان', value: inv,
-      exp: `Goods held for trade (urud al-tijarah) are zakatable at current market value. The Prophet ﷺ ordered Zakat on trade goods. Capital assets used in production (machines, vehicles) are exempt — only resale stock is included.<br>Formula: ${fmt(inv)} × 2.5% = <strong>${fmt(inv*ZAKAT_RATE)}</strong>`,
-      ref: 'Quran 9:103 · Sahih Bukhari 1454 · Tirmidhi 637'
-    },
-    {
-      name: 'Deductions — Debts & Liabilities', arabic: 'قرض اور ذمہ داریاں — منہا کریں', value: -(totalDed),
-      exp: `Debts owed: ${fmt(debts)}<br>Immediate expenses: ${fmt(exp)}<br>Taxes owed: ${fmt(taxes)}<br>Total deducted: <strong>${fmt(totalDed)}</strong><br>Zakat is levied on net owned wealth only. The Prophet ﷺ said Zakat is due on what remains after meeting one's obligations.`,
-      ref: 'Sahih Bukhari 1447 · Sahih Muslim 979 · Tirmidhi 620'
-    },
-  ];
+            Formula: ${fmt(silverPKR)} × 2.5% = <strong>${fmt(silverPKR * ZAKAT_RATE)}</strong>`,
+          ref: "Quran 9:34-35 · Sahih Bukhari 1447 · Sahih Muslim 979 · Tirmidhi 620"
+        },
+        {
+          name: 'Stocks & Shares', arabic: 'حصص اور شیئرز', value: stocks,
+          exp: `Stocks held for trading are zakatable at current market value — they represent owned monetary wealth. The Prophet ﷺ established Zakat on all wealth intended for growth and trade.<br>Formula: ${fmt(stocks)} × 2.5% = <strong>${fmt(stocks * ZAKAT_RATE)}</strong>`,
+          ref: 'Quran 9:103 · Sahih Bukhari 1454 · Sahih Muslim 979'
+        },
+        {
+          name: 'Mutual Funds / ETFs', arabic: 'میوچل فنڈز اور سرمایہ کاری', value: mf,
+          exp: `Mutual fund units are zakatable on their current NAV (Net Asset Value). They represent ownership in underlying zakatable assets. Islamic fund managers may provide a per-unit zakatable amount — use that if available.<br>Formula: ${fmt(mf)} × 2.5% = <strong>${fmt(mf * ZAKAT_RATE)}</strong>`,
+          ref: 'Quran 9:103 · Sahih Bukhari 1454 · Sahih Muslim 979'
+        },
+        {
+          name: 'Loans Given (Receivable)', arabic: 'دیا ہوا قرض — واپسی متوقع', value: loans,
+          exp: `Money owed to you remains your property and is part of your zakatable wealth. If recovery is uncertain, scholars permit deferring Zakat until the amount is actually received.<br>Formula: ${fmt(loans)} × 2.5% = <strong>${fmt(loans * ZAKAT_RATE)}</strong>`,
+          ref: 'Quran 9:103 · Sahih Bukhari 1454 · Tirmidhi 637'
+        },
+        {
+          name: 'Business Inventory', arabic: 'تجارتی مال و سامان', value: inv,
+          exp: `Goods held for trade (urud al-tijarah) are zakatable at current market value. The Prophet ﷺ ordered Zakat on trade goods. Capital assets used in production (machines, vehicles) are exempt — only resale stock is included.<br>Formula: ${fmt(inv)} × 2.5% = <strong>${fmt(inv * ZAKAT_RATE)}</strong>`,
+          ref: 'Quran 9:103 · Sahih Bukhari 1454 · Tirmidhi 637'
+        },
+        {
+          name: 'Deductions — Debts & Liabilities', arabic: 'قرض اور ذمہ داریاں — منہا کریں', value: -(totalDed),
+          exp: `Debts owed: ${fmt(debts)}<br>Immediate expenses: ${fmt(exp)}<br>Taxes owed: ${fmt(taxes)}<br>Total deducted: <strong>${fmt(totalDed)}</strong><br>Zakat is levied on net owned wealth only. The Prophet ﷺ said Zakat is due on what remains after meeting one's obligations.`,
+          ref: 'Sahih Bukhari 1447 · Sahih Muslim 979 · Tirmidhi 620'
+        },
+      ];
 
-  // Net wealth
-  let totalAssets = 0;
-  cats.forEach(c => { if (c.value > 0) totalAssets += c.value; });
-  const netWealth = totalAssets - totalDed;
-  const eligible = netWealth >= silverNisabPKR;
+      // Net wealth
+      let totalAssets = 0;
+      cats.forEach(c => { if (c.value > 0) totalAssets += c.value; });
+      const netWealth = totalAssets - totalDed;
+      const eligible = netWealth >= silverNisabPKR;
 
-  // Status bar
-  const sb = document.getElementById('nisabStatusBar');
-  sb.className = 'nisab-status ' + (eligible ? 'eligible' : 'not-eligible');
-  sb.innerHTML = eligible
-    ? `<span class="status-icon">✅</span><div><strong>Zakat is obligatory.</strong> Net wealth <strong>${fmt(netWealth)}</strong> exceeds Silver Nisab <strong>${fmt(silverNisabPKR)}</strong> (52.5 Tola × PKR ${spTola}/Tola). Provided held for one lunar year (hawl), Zakat must be paid.</div>`
-    : `<span class="status-icon">ℹ️</span><div><strong>Zakat may not be obligatory.</strong> Net wealth <strong>${fmt(netWealth)}</strong> is below Silver Nisab <strong>${fmt(silverNisabPKR)}</strong> (52.5 Tola). Voluntary Sadaqah is always encouraged. Consult a scholar if situation is complex.</div>`;
+      // Status bar
+      const sb = document.getElementById('nisabStatusBar');
+      sb.className = 'nisab-status ' + (eligible ? 'eligible' : 'not-eligible');
+      sb.innerHTML = eligible
+        ? `<span class="status-icon">✅</span><div><strong>Zakat is obligatory.</strong> Net wealth <strong>${fmt(netWealth)}</strong> exceeds Silver Nisab <strong>${fmt(silverNisabPKR)}</strong> (52.5 Tola × PKR ${spTola}/Tola). Provided held for one lunar year (hawl), Zakat must be paid.</div>`
+        : `<span class="status-icon">ℹ️</span><div><strong>Zakat may not be obligatory.</strong> Net wealth <strong>${fmt(netWealth)}</strong> is below Silver Nisab <strong>${fmt(silverNisabPKR)}</strong> (52.5 Tola). Voluntary Sadaqah is always encouraged. Consult a scholar if situation is complex.</div>`;
 
-  // Rows
-  const tbody = document.getElementById('breakdownBody');
-  tbody.innerHTML = '';
-  let grandTotal = 0;
+      // Rows
+      const tbody = document.getElementById('breakdownBody');
+      tbody.innerHTML = '';
+      let grandTotal = 0;
 
-  cats.forEach(cat => {
-    const abs = Math.abs(cat.value);
-    const isDed = cat.value < 0;
-    if (abs === 0 && !isDed) return;
-    const zakat = (!isDed && eligible) ? abs * ZAKAT_RATE : 0;
-    if (!isDed && eligible) grandTotal += zakat;
+      cats.forEach(cat => {
+        const abs = Math.abs(cat.value);
+        const isDed = cat.value < 0;
+        if (abs === 0 && !isDed) return;
+        const zakat = (!isDed && eligible) ? abs * ZAKAT_RATE : 0;
+        if (!isDed && eligible) grandTotal += zakat;
 
-    const tr = document.createElement('tr');
-    tr.innerHTML = `
-      <td><div class="item-name">${cat.name}</div><div class="item-arabic">${cat.arabic}</div></td>
-      <td><div class="item-value">${isDed ? '−'+fmt(abs) : fmt(abs)}</div></td>
-      <td>
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+      <td data-label="Asset"><div class="item-name">${cat.name}</div><div class="item-arabic">${cat.arabic}</div></td>
+      <td data-label="Your Value"><div class="item-value">${isDed ? '−' + fmt(abs) : fmt(abs)}</div></td>
+      <td data-label="Zakat Due">
         <div class="item-zakat">${isDed ? '—' : fmt(zakat)}</div>
         ${!isDed && abs > 0 ? `<div class="rate-note">× 2.5%</div>` : ''}
       </td>
-      <td><div class="item-explanation">${cat.exp}</div><div class="item-ref">📚 ${cat.ref}</div></td>
+      <td data-label="Calculation"><div class="item-explanation">${cat.exp}</div><div class="item-ref">📚 ${cat.ref}</div></td>
     `;
-    tbody.appendChild(tr);
-  });
+        tbody.appendChild(tr);
+      });
 
-  // Net row
-  const netRow = document.createElement('tr');
-  netRow.className = 'net-row';
-  netRow.innerHTML = `
-    <td><div class="item-name">Net Zakatable Wealth</div><div class="item-arabic">کل قابلِ زکوٰۃ دولت</div></td>
-    <td colspan="2">
+      // Net row
+      const netRow = document.createElement('tr');
+      netRow.className = 'net-row';
+      netRow.innerHTML = `
+    <td data-label="Asset"><div class="item-name">Net Zakatable Wealth</div><div class="item-arabic">کل قابلِ زکوٰۃ دولت</div></td>
+    <td colspan="2" data-label="Net Wealth">
       <div class="item-value" style="font-size:1rem;font-weight:700;color:var(--moss)">${fmt(netWealth)}</div>
       <div class="rate-note">${fmt(totalAssets)} assets − ${fmt(totalDed)} liabilities</div>
     </td>
-    <td><div class="item-explanation">Silver Nisab (52.5 Tola × PKR ${spTola}): <strong>${fmt(silverNisabPKR)}</strong><br>Your wealth is <strong>${eligible ? 'above ✓' : 'below ✗'}</strong> Nisab.</div></td>
+    <td data-label="Nisab Check"><div class="item-explanation">Silver Nisab (52.5 Tola × PKR ${spTola}): <strong>${fmt(silverNisabPKR)}</strong><br>Your wealth is <strong>${eligible ? 'above ✓' : 'below ✗'}</strong> Nisab.</div></td>
   `;
-  tbody.appendChild(netRow);
+      tbody.appendChild(netRow);
 
-  // Total row
-  const totalRow = document.createElement('tr');
-  totalRow.className = 'total-row';
-  totalRow.innerHTML = `
-    <td>
+      // Total row
+      const totalRow = document.createElement('tr');
+      totalRow.className = 'total-row';
+      totalRow.innerHTML = `
+    <td data-label="">
       <div class="item-name" style="font-size:1rem">TOTAL ZAKAT DUE</div>
       <div style="font-family:'Amiri',serif;font-size:1rem;color:var(--gold);margin-top:.18rem">إجمالي الزكاة الواجبة</div>
     </td>
-    <td>
+    <td data-label="Net Wealth">
       <div class="item-value" style="color:rgba(232,201,122,.75)">${fmt(netWealth)}</div>
       <div class="rate-note" style="color:rgba(232,201,122,.5)">net wealth</div>
     </td>
-    <td colspan="2">
+    <td colspan="2" data-label="Total Zakat">
       <div class="item-zakat" style="font-size:1.35rem">${fmt(grandTotal)}</div>
       <div style="font-size:.76rem;color:rgba(232,201,122,.62);margin-top:.28rem;font-style:italic">
         ${eligible ? `${fmt(netWealth)} × 2.5% = ${fmt(grandTotal)}` : 'Net wealth is below Nisab — Zakat is not obligatory this year.'}
       </div>
     </td>
   `;
-  tbody.appendChild(totalRow);
+      tbody.appendChild(totalRow);
 
-  document.getElementById('resultsPanel').className = 'panel results-panel visible';
-  document.getElementById('referencesPanel').style.display = '';
-  document.getElementById('resultsPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
-}
-</script>
+      document.getElementById('resultsPanel').className = 'panel results-panel visible';
+      document.getElementById('referencesPanel').style.display = '';
+      document.getElementById('resultsPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  </script>
 </body>
+
 </html>
