@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dir /B /S \"C:\\\\Users\\\\Shaheryar\\\\Desktop\\\\Personal\\\\ZakatCal\\\\.github\")",
+      "Bash(dir /B /S \"C:\\\\Users\\\\Shaheryar\\\\Desktop\\\\Personal\\\\ZakatCal\\\\scripts\")",
+      "Bash(dir /B /S \"C:\\\\Users\\\\Shaheryar\\\\Desktop\\\\Personal\\\\ZakatCal\\\\data\")",
+      "Bash(dir \"C:\\\\Users\\\\Shaheryar\\\\Desktop\\\\Personal\\\\ZakatCal\\\\.github\\\\workflows\")",
+      "Bash(dir \"C:\\\\Users\\\\Shaheryar\\\\Desktop\\\\Personal\\\\ZakatCal\\\\scripts\")",
+      "Bash(dir \"C:\\\\Users\\\\Shaheryar\\\\Desktop\\\\Personal\\\\ZakatCal\\\\data\")"
+    ]
+  }
+}
