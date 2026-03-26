@@ -35,3 +35,16 @@ jobs:
           # Only commit if prices.json actually changed
           git diff --staged --quiet || git commit -m "chore: update metal prices $(date -u +'%Y-%m-%d %H:%M UTC') [skip ci]"
           git push
+
+      - name: Purge jsDelivr CDN cache
+        # Forces jsDelivr to serve the newly updated prices.json immediately.
+        # Without this, the CDN may cache the old file for up to 12 hours.
+        # The || true ensures the workflow doesn't fail if the purge request
+        # returns a non-200 (e.g. file not yet indexed by jsDelivr).
+        run: |
+          echo "Purging jsDelivr CDN cache for prices.json..."
+          curl -s -o /dev/null -w "HTTP %{http_code}" \
+            "https://purge.jsdelivr.net/gh/shaheryar003/ZakatCal@main/data/prices.json" \
+            || true
+          echo ""
+          echo "CDN cache purge requested. Fresh prices will be served on next app fetch."

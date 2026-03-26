@@ -25,7 +25,14 @@ void main() async {
   );
 
   final appProvider = AppProvider();
-  await appProvider.initialize();
+
+  // Initialize with error handling to prevent crashes
+  try {
+    await appProvider.initialize();
+  } catch (e) {
+    // If initialization fails, the app will still launch with default values
+    debugPrint('Initialization error: $e');
+  }
 
   runApp(
     ChangeNotifierProvider.value(
@@ -61,11 +68,9 @@ class ZakatApp extends StatelessWidget {
         seedColor: primary,
         primary: primary,
         secondary: secondary,
-        background: background,
         surface: surface,
         onPrimary: Colors.white,
         onSecondary: Colors.white,
-        onBackground: textColor,
         onSurface: textColor,
       ),
       scaffoldBackgroundColor: background,
